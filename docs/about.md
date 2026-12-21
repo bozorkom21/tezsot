@@ -1,6 +1,6 @@
-# TEZSOT — Master Product Specification v1.1
+# TEZSOT — Master Product Specification v2.0
 
-> **Status: audited specification v1.1 / 22.12.2026 (implementation readiness subject to release gates).** 10 founder decisions CONFIRMED. Semantic audit appendices C–E included; source fidelity appendix retained; not a statement of live implementation. Do not implement reference benchmarks as fixed TEZSOT contracts. See §130 for unresolved decisions.
+> **Status: consolidated canonical specification v2.0 / 22.12.2026.** 24 approved founder decisions (ADR-001–010, ADR-018–031), 7 proposed technical ADRs. 16 modules + 48 approved subcapabilities in commercial MVP; 78 target tools. AI Commerce Platform — One Photo. One Ad. One Link. Requirements, not verified implementation. See §130 and Appendix F.
 
 - [PART I — Product Foundation](#part-1) (1–13)
 - [PART II — Market & Business Strategy](#part-2) (14–24)
@@ -16,7 +16,8 @@
 - [Appendix B — Traceability](#appendix-b)
 - [Appendix C — Atomic semantic requirements](#appendix-c)
 - [Appendix D — Acceptance and implementation contracts](#appendix-d)
-- [Appendix E — Audit and source disposition](#appendix-e)
+- [Appendix E — Audit and source disposition (historical)](#appendix-e)
+- [Appendix F — Consolidation v2.0 / catalog / acceptance / traceability](#appendix-f)
 
 <a id="part-1"></a>
 
@@ -26,7 +27,8 @@
 
 ## 001. Document Metadata & Versioning
 
-Версия 1.1 · 22.12.2026 · TEZSOT Master Product Specification. Русский язык, технические идентификаторы EN. Документ — каноническая спецификация требований, НЕ подтверждение реализации. Владелец продукта утверждает изменения; Codex/Claude Code не должны реализовывать TBD как факт. Приоритет: решения основателя ADR-001–010 и task.md > требования 1.md > референсные продуктовые описания 2–7.md. Статусы CONFIRMED (согласовано, не обязательно реализовано), PLANNED (в roadmap), PROPOSED (требует решения), TBD (нет данных), CONFLICT, DEPRECATED. MUST для утверждённых требований, SHOULD/MAY только как предложения. Приложение A сохраняет исходные доказательства без превращения чужих условий в наши. Любая цифра в нём — исторический benchmark, не тариф/SLA TEZSOT.
+Версия 2.0 · 22.12.2026 · Каноническая спецификация требований, не подтверждение реализации. Приоритет: последние явные решения основателя и уточнение миссии > прежние решения ADR-001–010 в непротиворечащей части и task.md > 1.md > референсы 2–7.md. 24 решения: ADR-001–010 и ADR-018–031. ADR-011–017 остаются PROPOSED. ADR-001 уточнён, не отменяет Content & UGC как функциональное ядро. CONFIRMED — согласовано, не обязательно реализовано; PLANNED — roadmap; PROPOSED/SHOULD/MAY — предложения; TBD — не решено; CONFLICT; DEPRECATED. MUST — утверждённое требование. Приложение A — неизменённые исходные материалы; E — исторический аудит v1.1. B–D читаются с уточнениями F; прежние superseded положения не действуют. Никакой внешний benchmark не является тарифом, контрактом или SLA TEZSOT. Codex/Claude Code не реализуют TBD как факт.
+
 
 <a id="section-2"></a>
 
@@ -38,55 +40,64 @@
 
 ## 003. Executive Summary
 
-PRD-001 MUST (CONFIRMED): TEZSOT — единая AI Business Content & UGC Platform для малого и среднего бизнеса. Tool First; бизнес-контекст опционален. 16 модулей MVP, 48 отдельно согласованных возможностей, гибридная монетизация и гибридная техническая архитектура. Пилот в Узбекистане, одна глобальная платформа под tezsot.uz и tezsot.com.
+PRD-001 MUST: TEZSOT — **AI Commerce Platform (Uzbekistan First)** для малого и среднего бизнеса. AI Business Content & UGC — функциональное ядро. **One Photo. One Ad. One Link.** Фото товара или описание услуги → AI-контент и UGC → продающая ссылка → реклама → CTA → заказ, оплата или бронирование → аналитика. Полный цикл — центральное ценностное предложение, не второстепенная опция продукта. Tool First сохраняет независимый доступ к инструментам. 16 модулей и 48 подфункций коммерческого MVP, 78 инструментов в 8 категориях целевого каталога; 6 клиентских поверхностей, единая глобальная платформа .uz/.com. См. §54, §120, F.
+
 
 <a id="section-4"></a>
 
 ## 004. Product Overview
 
-Один рабочий процесс может начинаться с фото, ссылки, текста, персонажа, шаблона или конкретного инструмента. Результат — проверяемый материал, который можно сохранить, экспортировать, опубликовать и использовать в продвижении. Коммерция опциональна, не отдельный продукт.
+Два входа: флагманский коммерческий путь и отдельный инструмент. Исходники: фото, ссылка, текст/описание услуги, персонаж, шаблон или сохранённый материал. Контент — двигатель, реклама — доставка предложения аудитории, checkout/booking — конверсия интереса в действие, аналитика — обратная связь. Цель — сократить сложность запуска продаж, не просмотры ради просмотров. Для самостоятельной генерации не обязательны магазин, Brand Kit, проект или ad account. Полный путь требует проверенного предложения, необходимых прав и согласованного бюджета.
+
 
 <a id="section-5"></a>
 
 ## 005. Product Vision
 
-PRD-002 MUST: снизить барьер регулярного производства качественного бизнес-контента для SMB и связать производство с измеримыми результатами продвижения. Global Ready без дублирования продуктов.
+PRD-002 MUST: сделать путь от товара до покупателя проще и короче, снизить барьер регулярного производства качественного контента и продвижения, дать предпринимателю возможность принимать и измерять заказы/бронирования. Global Ready без дублирования продуктов. Скорость — сокращение времени подготовки/числа действий, не гарантия времени до продажи.
+
 
 <a id="section-6"></a>
 
 ## 006. Product Mission
 
-Дать предпринимателю возможность самостоятельно создавать, проверять и выпускать контент для товаров, услуг и бренда без необходимости осваивать сложный промпт-инжиниринг, нанимать студию для каждого материала или собирать несколько сервисов.
+Миссия: сделать цифровые продажи доступными каждому предпринимателю Узбекистана без необходимости становиться фотографом, дизайнером, видеографом, таргетологом или программистом. Объединить создание, проверку, выпуск контента, запуск рекламы и приём заказов в одном сценарии. Не гарантировать продажи.
+
 
 <a id="section-7"></a>
 
 ## 007. Product Philosophy
 
-Tool First, no-prompt как удобный режим, ручные инструкции при желании. Human control, прозрачная стоимость, сохранение реального товара, устойчивость персонажа, честная маркировка синтетических материалов. Natural Human Realism и Strict Anti-AI-Slop — PROPOSED стандарты качества, не обещание идеальной генерации.
+Tool First + Hybrid Creative Experience (ADR-018): самостоятельные инструменты, общая творческая среда, опциональные проекты, личное пространство. One-Click Generation и Template-Based Production — основной UX; системный выбор модели и подготовка промпта, минимальный обязательный ввод. Не требовать ручного промптинга, выбора провайдера или утверждения каждого производственного этапа. Сохраняются human review, согласия, цена до запуска, контроль внешних действий. Редактирование материала и текстовый вход в соответствующих инструментах сохранены; отдельный advanced mode не утверждён. Natural Human Realism и Strict Anti-AI-Slop — творческие цели QC, не обещание идеальной генерации.
+
 
 <a id="section-8"></a>
 
 ## 008. Problems We Solve
 
-Высокая цена/сроки съёмки, непостоянство AI-героев и бренд-стиля, ручной монтаж/планирование, разрозненные кабинеты и заказы, трудность локализации, непонятные расходы и конверсии. Доступ к магазину сам по себе не разрешает публикацию.
+Высокие стоимость/сроки съёмки, нестабильные AI-герои и бренд-стиль, ручной монтаж, отсутствие навыков таргета, разрозненные кабинеты и потерянные заказы, отсутствие checkout/записи, непонятные расходы и конверсии, локализация. Красивое видео само по себе не решает задачу продаж. Доступ к магазину/аккаунту не означает разрешение на публикацию или расход.
+
 
 <a id="section-9"></a>
 
 ## 009. Value Proposition
 
-Фото/идея → выбранный AI-инструмент → проверенный материал → публикация/продвижение → измерение. Одни и те же активы могут использоваться повторно; не гарантируем рост продаж, доход, ROAS, одобрение рекламы или отсутствие комиссий.
+**One Photo. One Ad. One Link. / Одно фото. Одна реклама. Одна ссылка. / Bitta surat. Bitta reklama. Bitta havola.** Предприниматель загружает фото товара или описание услуги, выбирает шаблон, получает проверяемый креатив и связанную продающую ссылку, утверждает рекламу и бюджет; покупатель нажимает CTA и оформляет заказ/оплату/бронирование. Продавец видит результат в TEZSOT. Слоган не ограничивает число фото, креативов, ссылок или каналов; для услуги фото не обязательно. Переиспользование активов. Не обещать гарантированные продажи, вирусность, сроки, ROAS, доход, одобрение рекламы или отсутствие комиссий.
+
 
 <a id="section-10"></a>
 
 ## 010. Product Positioning
 
-CONFIRMED ADR-001: AI Business Content & UGC Platform. Прежнее commerce-first позиционирование 1.md заменено, коммерческая функциональность сохранена. Не позиционировать как независимый генератор, ERP, платежный сервис или обещание автоматических продаж.
+ADR-001 CONFIRMED, уточнён последующим явным решением: рыночная категория **AI Commerce Platform**, Uzbekistan First; AI Business Content & UGC — функциональное ядро и самостоятельный способ работы. Commerce & Ads — обязательная часть утверждённого коммерческого MVP и центральной ценности, не вспомогательная надстройка. Полный путь не навязывается каждому прямому инструменту. Не позиционировать как независимый генератор, ERP, платёжный сервис или обещание автоматических продаж.
+
 
 <a id="section-11"></a>
 
 ## 011. Brand Identity
 
-TEZSOT (tez sot — ассоциация с быстрой продажей); tezsot.uz, tezsot.com. Тон простой, уверенный, дружелюбный, естественный UZ/RU. Старые слоганы и Design System V1.0 см. §62 и приложение A; финальный контент-first слоган TBD. Не использовать логотипы партнёров как доказательство соглашений.
+TEZSOT (tez sot — быстрая продажа); tezsot.uz и tezsot.com. Манифест: AI — технология, продажи — причина выбора продукта. Big Idea: One Photo. One Ad. One Link. Главный слоган: От фотографии до продажи / Suratdan savdogacha. Призыв: Загрузи. Продвигай. Продавай. / Yukla. Reklama qil. Sot. Tone: простой, уверенный, естественный UZ/RU, реальные проблемы бизнеса. Старые слоганы и токены 1.md — reference; Apple Minimalism утверждён, конкретный UI/логотип/токены согласуются после референсов. Юридическое имя и support TBD. Не выдавать demo и логотипы партнёров за работающие интеграции.
+
 
 <a id="section-12"></a>
 
@@ -98,7 +109,8 @@ Tool — отдельная точка входа; Character — повторн�
 
 ## 013. Product Ecosystem
 
-Creative Studio + Characters/UGC + Brand/Catalog + Content Automation/Publishing + Ads/Commerce/Analytics + Billing/Identity. Общая библиотека, контекст, права и учёт. Архитектурные границы не превращать в отдельные бренды.
+Content & UGC → Advertising → Commerce & Checkout → Analytics. Creative Studio, Character/Voice, Brand/Catalog, Templates, Personal Workspace/Media Library, Planner/Publishing, Ads, Commerce, AI Gateway, Billing, MCP, Admin, Trust & Safety. Общие права, активы и учёт. Не три бренда и не 78 независимых приложений.
+
 
 <a id="part-2"></a>
 
@@ -144,7 +156,8 @@ PROPOSED: собственник без маркетолога; менеджер
 
 ## 020. Jobs To Be Done
 
-Когда нужен новый материал или акция, быстро создать качественный контент, сохранив товар, лицо и бренд; управлять бюджетом; при желании опубликовать и получить заявки. Эмоционально — снизить сложность и неопределённость; социально — профессиональный образ. Триггеры: новые SKU, коллекция, сезон, распродажа, слабый контент.
+Когда есть товар или услуга, предприниматель хочет быстро подготовить предложение, создать рекламу, запустить её без сложных кабинетов и принимать заказ/оплату/запись, не собирая процесс из разных сервисов. Эмоционально — контроль и простота, социально — профессиональный образ. Триггеры: новые SKU, коллекция, сезон, распродажа, свободные слоты, слабый контент/нет заказов. Самостоятельное создание материала — отдельный JTBD.
+
 
 <a id="section-21"></a>
 
@@ -156,7 +169,8 @@ PROPOSED: собственник без маркетолога; менеджер
 
 ## 022. Competitive Differentiation
 
-Целевые отличия: продуктовая идентичность, консистентные персонажи, режиссированные пресеты, Tool First и опциональный бренд, единая цепочка контента и продаж. Сравнение с категориями генераторов/конструкторов/кабинетов; Orior и Snew — референсы. Не заявлять превосходство, эксклюзивность или «первый в мире» без исследования.
+Целевые отличия: сквозной путь от исходника до коммерческого действия, точность товара, консистентные герои, готовые шаблоны, Tool First, One-Click, запуск рекламы, продающая ссылка и измерение результата. Orior/Snew — референсы; сравнение категорий, не доказательство превосходства или эксклюзивности.
+
 
 <a id="section-23"></a>
 
@@ -168,7 +182,8 @@ ADR-008: hybrid monetization. Историческая концепция пер
 
 ## 024. Monetization Strategy
 
-Бесплатный вход, месячные/годовые подписки, кредиты и доппакеты, коммерческие комиссии, корпоративные планы. Отдельный рекламный бюджет, платёжные сборы, налоги. Конкретные ставки, бесплатный баланс и срок его действия TBD; см. §111–115.
+ADR-008 + ADR-030: бесплатный старт, подписки, кредиты подписки, покупка кредитов без подписки, дополнительные пакеты, динамическая стоимость операций, единый баланс клиентов/MCP. Комиссии с коммерческих операций и Enterprise сохранены. Отдельный рекламный бюджет, платёжные сборы, налоги. Названия/цены планов, суммы, expiry/rollover, комиссии и лимиты TBD; §111–115. Исторический оффер первого товара — гипотеза.
+
 
 <a id="part-3"></a>
 
@@ -178,7 +193,8 @@ ADR-008: hybrid monetization. Историческая концепция пер
 
 ## 025. Unified Platform Concept
 
-PRD-004 MUST: Tool First. Пользователь открывает инструмент без обязательной настройки Brand Kit/каталога/соцаккаунта; обязательными остаются только данные конкретной операции, авторизация при необходимости и согласие на расход/публикацию.
+PRD-004 MUST: Tool First и Hybrid Creative Experience. Прямой доступ к доступному инструменту без обязательного Brand Kit, каталога, проекта, компании или соцаккаунта. В полном коммерческом пути обязательны проверка предложения, цены, креатива, CTA, доступности канала, прав и бюджета. Это не принудительный funnel. Навигация отложена до UI audit.
+
 
 <a id="section-26"></a>
 
@@ -209,6 +225,9 @@ Hybrid: Laravel + PostgreSQL ядро и специализированные м
 | MOD-015 / FR-015 | Commerce & Checkout | 33,43,116 | 1 §§6–9,13; ADR-007; ADR-004 |
 | MOD-016 / FR-016 | Content Analytics | 53,118–119 | 1 §12; 2 §11; 3 §10; ADR-006/007; ADR-004 |
 
+ADR-019: exact 78 target tools / 8 categories in F.3; retain 16 modules and 48 subcapabilities, including functions not represented by a separate catalog entry.
+
+
 <a id="section-28"></a>
 
 ## 028. Module Dependencies
@@ -237,13 +256,15 @@ graph TD
 
 ## 029. Platform Capabilities
 
-Общие media, generation queue, AI Gateway, prompt presets, workspace isolation, credits, permissions, localization, per-channel state, analytics. Каждый инструмент использует общее ядро и может открываться отдельно.
+Общие media/folders, generation queue, Hybrid AI Gateway, versioned templates, owner isolation, credits, permissions, localization, per-channel state, analytics. Независимые инструменты используют общее ядро. MCP — приоритет внешних интеграций, внутренний API для своих клиентов. Единый баланс и данные.
+
 
 <a id="section-30"></a>
 
 ## 030. User Roles & Permissions
 
-PROPOSED RBAC: owner/admin/editor/reviewer/publisher/finance/viewer; роли и grants раздельно по workspace, social account, spending, consent assets. SEC-001 MUST: только уполномоченное лицо может запускать платные действия и публикации. Точная матрица TBD.
+ADR-024: владелец личного пространства — основной пользователь, утверждающий материалы и расходы. SEC-001 MUST: только уполномоченный субъект инициирует платные/внешние действия. MCP-клиенты/агенты — ограниченные отзываемые grants, не членство в компании. Admin роли отдельны. Старые owner/admin/editor/reviewer/publisher/finance/viewer для команд, приглашения/agency/client approval — будущие кандидаты, не обязательный UX. FR-210 сохраняется: владелец утверждает конкретную версию без обязательного второго пользователя. Точные разрешения TBD.
+
 
 <a id="section-31"></a>
 
@@ -255,7 +276,8 @@ PROPOSED: единая глобальная идентичность, email/soci
 
 ## 032. Organization & Workspace Management
 
-PROPOSED: workspace как граница владения, доступа, бюджета, материалов и подключений; связь нескольких брендов и проектов; приглашение и отзыв доступа. Отдельные клиентские бюджеты и места команд TBD.
+ADR-024 Personal Workspace: одна глобальная учётная запись, личное пространство, личные материалы, проекты, персонажи, голоса, бренды, товары/услуги, подключения и кредиты. Изоляция владения обязательна. Не требовать создания компании или команды. Совместное редактирование, несколько бизнес-пространств, места команды и клиентские бюджеты — ранее предложенные кандидаты, не утверждены на старт. Модели сущностей и лимиты TBD.
+
 
 <a id="section-33"></a>
 
@@ -271,7 +293,8 @@ Brand Kit опционален. Каталог товаров/услуг, varian
 
 ## 034. Business Content Creation
 
-Core output: предметные фото, lifestyle, баннеры, рекламные ролики, UGC, сценарии, captions, hooks, карусели, материалы для товаров и услуг. Выбор инструмента, input, quote, generation, preview, review, export/publish. Применение Brand Kit необязательно.
+Core output: предметные фото, lifestyle, баннеры, рекламные ролики, UGC, сценарии, captions, hooks, карусели для товаров и услуг. Выбрать инструмент/шаблон → загрузить исходник/описание → quote → запуск → review → library/export или реклама/продающая ссылка. Brand Kit опционален. В полном цикле креатив связан с конкретным предложением и CTA.
+
 
 <a id="section-35"></a>
 
@@ -300,13 +323,15 @@ FR-101–114 — CONFIRMED MUST, ADR-005. UGC здесь эстетика пол
 
 ## 036. AI Content Generation
 
-AI Gateway принимает нормализованную задачу, refs и параметры; no-prompt mode строит prompt из версии пресета/контекста, advanced mode позволяет уточнение. Quote до принятия операции; асинхронные статусы; результат — новая версия Asset; пользователь проверяет.
+ADR-021/023: One-Click поверх Hybrid AI Gateway. Нормализованная задача, refs и параметры; шаблон формирует инструкции, система выбирает совместимую модель. Не требовать ручного выбора модели, промпта или этапов. Текстовый вход (например Text to Video) допустим. Цена до запуска, async status, версия, moderation/review/reuse. Отдельный обязательный advanced mode не утверждён.
+
 
 <a id="section-37"></a>
 
 ## 037. Creative Production
 
-PROPOSED Board: исходники, варианты, сравнение, отбор, правка, версия, утверждение; кампании связывают материалы. Agent использует каталог, палитру, календарь и доступные сигналы. При отсутствии статистики не выдумывает рекомендации как доказанные.
+ADR-022 Template-Based Production: видимый готовый пример/демо, выбор шаблона, исходник/описание и необходимые переменные, персонализированный результат. Внутренние сценарий, storyboard, keyframes, персонаж, речь, генерация, монтаж, QC по шаблону и capabilities; отдельные инструменты доступны. PROPOSED Board сравнения, правок, версий и кампаний; не требовать ручного утверждения каждой стадии. 21 reusable demo — отдельное production-задание, не доказательство реализации или дополнительная релизная квота. Агент не выдумывает данные.
+
 
 <a id="section-38"></a>
 
@@ -342,7 +367,7 @@ MOD-004/005: profiles, presets, custom text, 1–3 фото как benchmark, о
 
 ## 043. Product & Service Promotion
 
-FR-301–318 CONFIRMED MUST (ADR-007). Commerce необязателен для генерации. Продуктовая точность, подтверждённые свойства, service-specific сценарии и реальная цена.
+FR-301–318 CONFIRMED MUST (ADR-007). Commerce необязателен для самостоятельной генерации, но центральный для флагманского пути. Продуктовая точность, подтверждённые свойства, service-specific сценарии и реальная цена.
 
 | ID | Возможность | Ожидаемое поведение |
 | --- | --- | --- |
@@ -367,17 +392,22 @@ FR-301–318 CONFIRMED MUST (ADR-007). Commerce необязателен для 
 
 Категории и проверки: одежда (крой, швы, принт, ghost mannequin); beauty (оттенок, упаковка, не доказательство эффекта); fragrance (стекло, крышка, логотип); food/drink (порция, объём, состав); sport/footwear (подошва, хват, движение); supplements (дозировка без выдуманных claims); eyewear (оправа, линзы, посадка); home (масштаб, цвет); pharma/wellness (надписи, ограничения); jewelry (камни, гравировка); pets (масштаб/комплект); electronics (разъёмы/модель); kids (возрастная уместность, права); accessories (ремешок, строчка). Полные reference styles и примеры в приложении A.
 
+Flagship MUST: product/service, creative and CTA link to verified offer. For goods, stock/variants/price/order and verified payment where available; for services, description/conditions/price/availability and booking/lead, no physical SKU. Universal CTA leads to mobile TEZSOT page; native checkout only if verified. Commerce optional for individual generation, central and required in commercial MVP.
+
+
 <a id="section-44"></a>
 
 ## 044. Advertising Content
 
-MOD-014/015. Creative variants, CTA, brand/format, paid campaigns only with permission and approved budget. Meta Marketing API и Conversions API — целевые направления; TikTok/Google/Telegram Ads требуют проверки. Не обещать partner status, бесплатный бюджет или гарантированную окупаемость.
+MOD-014/015: упрощённая подготовка и запуск рекламы: цель, доступная площадка/аудитория, проверенный креатив, связанная продающая ссылка/CTA, бюджет, утверждение владельца. AI предлагает настройки без необходимости навыков таргетолога; не скрывает обязательства. Запуск/оптимизация только по правам и лимитам. Meta Marketing/Conversions API — целевое направление; TikTok/Google/Telegram Ads и другие требуют проверки. Статусы направлений и реальный расход видимы. Нет гарантии approval/ROAS/партнёрства/бесплатной рекламы.
+
 
 <a id="section-45"></a>
 
 ## 045. Content Templates
 
-MOD-010: curated style briefs, industry filters, presets and Combine, optional custom prompt. PROPOSED UGC Kit и Community: reaction clips, overlay + реальный screen recording, отдельная opt-in публикация и moderation. Исторические 300/5/7/2–5с/1080p относятся к Orior, не к нашему каталогу.
+ADR-022 + MOD-010: готовые профессиональные шаблоны с демонстрацией результата, категориями/форматами и минимальным вводом. Персонализация товара, услуги, героя, бренда, подтверждённой цены/оффера, голоса и CTA по шаблону; версия, входная схема, совместимость, цена, права, locale и QC. Не выдавать demo за результат клиента. Curated style briefs, отраслевые фильтры, Combine/optional prompt — сохранённые кандидаты. PROPOSED UGC Kit/Community (reaction clips, overlay + реальный screen recording, opt-in sharing, moderation); 300/5/7/2–5с/1080p — Orior reference.
+
 
 <a id="section-46"></a>
 
@@ -416,7 +446,8 @@ FR-201–216 CONFIRMED MUST (ADR-006).
 
 ## 048. Media & Asset Management
 
-MOD-009. Метаданные, исходники, refs, версии, ownership, provenance, consent links, tags, status, cost; сохранённые персонажи/товары отдельно. PROPOSED: приватные по умолчанию, soft-delete с явными сроками; публикации и скачанные копии могут сохраниться.
+ADR-025 Folder-Based Library: личные папки, проекты и категории под управлением владельца. Исходники, результаты, метаданные, refs, версии, ownership, provenance, consent links, status/cost; сохранённые персонажи/товары отдельными сущностями при необходимости. Совместимое переиспользование без повторной загрузки. Перемещение папки не меняет владение или утверждённую версию. AI-классификация, семантический поиск и auto-tags не утверждены как основной UX. PROPOSED приватность по умолчанию, soft-delete с явными сроками; публикации/копии могут сохраниться.
+
 
 <a id="section-49"></a>
 
@@ -456,13 +487,29 @@ MOD-016: разделять охват/просмотры, вовлечённо�
 
 ## 054. End-to-End User Journey
 
-Tool picker → input/optional profile → configure → quote → confirm → queue → preview → edit/approve → library/export → optional schedule/ads/checkout → analytics. Старый путь Intro → Add Product → Product Editor → Creative Studio → Publish/Promote → Checkout → Dashboard сохранён как частный commerce journey.
+**Flagship Journey — One Photo. One Ad. One Link. (CONFIRMED)**
+
+| Step | Input / action | Result | MOD |
+| --- | --- | --- | --- |
+| 01 | Фото/ссылка товара или описание услуги | Проверенные сведения, цена, наличие/условия | 008,015 |
+| 02 | Шаблон, необходимые поля, quote/confirm | UGC, видео, фото, copy, CTA | 001–007,010,013 |
+| 03 | Review креатива и предложения | Версия креатива + мобильная продающая страница/ссылка | 009,010,015 |
+| 04 | Доступные каналы, разрешения, бюджет и утверждение | Реклама/публикация с CTA | 011–014 |
+| 05 | Покупатель нажимает CTA | Заказ, заявка, запись/бронирование | 015 |
+| 06 | Приём целевого действия владельцем | Заказ/запись и отдельный проверенный статус оплаты | 015 |
+| 07 | Доступные подтверждённые события и расходы | Аналитика креатива, кампании, лидов, заказов/покупок | 016 |
+
+Товар: фото сумки → UGC → объявление → «Купить» → TEZSOT checkout → заказ и оплата при доступной интеграции. Услуга: описание салона → UGC → объявление → «Записаться» → доступное время/заявка → подтверждение без физического SKU. Нативный checkout внутри рекламы только при подтверждённых capabilities и permissions; универсальный путь — CTA на мобильную страницу TEZSOT. Несколько креативов могут вести к одному предложению, с учётом источника при наличии данных. Не гарантировать конверсию.
+
+**Direct Tool Journey:** инструмент/шаблон → минимальный input → quote → confirm → async job → review → library/export → optional continuation. Не заставлять создавать каталог, бренд, проект, рекламу или checkout. One-Click относится к генерации после необходимых проверок, не к безусловному внешнему расходу.
+
 
 <a id="section-55"></a>
 
 ## 055. User Onboarding
 
-UX-001 MUST: можно начать с инструмента. PROPOSED: минимальная регистрация, first-run tips, optional sample/brand, понятная цена; onboarding не должен требовать каталог, аккаунт рекламы или checkout.
+UX-001 MUST: начать с инструмента; личное пространство без создания компании. PROPOSED минимальная регистрация, first-run tips, optional sample/brand. Не требовать каталог/соцаккаунт/checkout. Флагманский путь доступен без принудительного прохождения. Экраны регистрации/онбординга — по UI audit.
+
 
 <a id="section-56"></a>
 
@@ -474,43 +521,50 @@ SEC-002: проверка workspace/owner на каждом ресурсе и gr
 
 ## 057. Dashboard
 
-PROPOSED home: инструменты, недавние задачи, быстрый запуск, кредиты, активные jobs, calendar, alerts. Commerce dashboard отдельный вид; доступность действий по entitlements.
+PROPOSED home content: инструменты, недавние задачи, продолжение продвижения, кредиты, active jobs, calendar, alerts; commerce dashboard — отдельный смысловой вид. Порядок/размещение/меню не утверждены до UI Reference Audit.
+
 
 <a id="section-58"></a>
 
 ## 058. Navigation Architecture
 
-Tool First: каталог инструментов по задаче; общие Library, Planner, Brand, Ads, Commerce, Analytics, Settings. PROPOSED search/favorites/recent. Нет принудительного funnel.
+ADR-020 CONFIRMED decision to defer: навигация, IA, меню, экраны и routes определяются после загрузки и анализа реальных UI в GitHub. Демонстрационные макеты обсуждения не утверждены. Инварианты: прямой доступ к инструментам, личная библиотека, отсутствие обязательного бизнес-профиля, понятный переход от креатива к рекламе/checkout. Search/favorites/recent — кандидаты.
+
 
 <a id="section-59"></a>
 
 ## 059. Content Creation Workflows
 
-PROPOSED: Manual/Copilot/Autopilot. В Autopilot пользователь задаёт цели, разрешённые действия, аккаунты, расходы и расписание; отзыв разрешения останавливает будущие действия. Каждая версия и публикация трассируется.
+Template-Based + One-Click — основной процесс. Direct tools и flagship continuation. FR-210 review/approval и FR-212 Autopilot сохраняются; Manual/Copilot/Autopilot как три отдельные UX-режима были PROPOSED, не утверждены. Редактирование материалов, проверка внешних действий, ограничения и остановка автоматизации сохраняются.
+
 
 <a id="section-60"></a>
 
 ## 060. Project Management
 
-PROPOSED Project/Board/Campaign grouping; assets linked not duplicated; статусы draft/in review/approved/archived, версии и комментарии. Совместное редактирование, роли и лимиты TBD.
+Проекты опциональны в личном пространстве; папки и группировка материалов по проектам. PROPOSED Project/Board/Campaign, ссылки вместо дублирования, draft/review/approved/archived, версии/комментарии. Совместное редактирование не утверждено. Точные лимиты/интерфейс TBD.
+
 
 <a id="section-61"></a>
 
 ## 061. User Interface Principles
 
-Mobile first, ясные действия, progressive disclosure, human review, цена до запуска, предсказуемые ошибки. No-prompt и advanced mode доступны как альтернативы. Не скрывать внешние обязательства.
+Apple Minimalism, mobile-first, минимум ввода, One-Click, понятный результат и цена, проверка пользователем, объяснимые ошибки. Не требовать сложного промптинга и ручного выбора модели. Не скрывать внешние обязательства. UI детали после референсов.
+
 
 <a id="section-62"></a>
 
 ## 062. Design System
 
-Исторический 1.md V1.0: Background #F9FAF7, Primary #171A16, Accent #DFF2A5, Secondary #6A7165; TEZSOT. с зелёной точкой; крупная типографика, белые карточки, мягкие радиусы, natural photos. Apple Minimalism, Onest — PROPOSED из вопроса 9, не утверждённый redesign. Финальные tokens TBD; reduced motion.
+ADR-026 Apple Minimalism CONFIRMED: нейтральная палитра, выразительная типографика, чистые компоненты, нативное ощущение, плавная анимация и доступность. Исторические 1.md токены #F9FAF7, #171A16, #DFF2A5, #6A7165 и TEZSOT. с зелёной точкой — reference, не финальные. Onest — кандидат. Точные токены, темы, размеры, motion, компоненты — после UI audit; reduced motion. 60 FPS — целевой показатель, не гарантия на всех устройствах.
+
 
 <a id="section-63"></a>
 
 ## 063. Mobile Experience
 
-Mobile-first web; native iOS/Android — PROPOSED surfaces, срок TBD. Камера/галерея, загрузка, preview, scheduling, доступные touch targets. Физические устройства требуют отдельной приёмки; старый browser CI не заменяет device tests.
+ADR-027 target: Web, PWA, Native iOS, Native Android, Telegram Mini App, Telegram Bot. Один глобальный аккаунт, backend, Personal Workspace, wallet/library. Mobile-first; камера/галерея, preview, scheduling, touch targets где поддерживаются. Surface capability и правила платформ учитываются. Порядок/сроки запуска TBD. Browser CI не заменяет device tests.
+
 
 <a id="section-64"></a>
 
@@ -544,13 +598,15 @@ PROPOSED уведомления о готовности/ошибке, публи
 
 ## 068. AI Platform Overview
 
-AI Gateway с adapters для нескольких провайдеров; нормализованный запрос и результат, capability registry, quote, routing, safety, idempotency и observability. Конкретные поставщики из 2/3.md — reference only, не подтверждённые контракты.
+ADR-023 Hybrid AI Gateway: единая оркестрация, назначение моделей инструментам/шаблонам, автоматический routing, совместимые fallback, admin управление качеством/себестоимостью. Normalized request/result, capabilities, quote, safety, idempotency, observability. Поставщики и алгоритмы TBD/PROPOSED.
+
 
 <a id="section-69"></a>
 
 ## 069. AI Providers & Models
 
-AI-001 SHOULD (PROPOSED): registry model/version, input types, output formats, duration/resolution, audio, refs, language, region, cost, policy. Seedance/Kling/Wan/MiniMax/Gemini/Grok/Veo и другие — кандидаты/benchmarks. Никаких hardcoded 7/11 моделей или обещанных цен; верифицировать перед реализацией.
+AI-001: централизованный registry и automatic mapping (ADR-023). PROPOSED fields: model/version, input/output, duration/resolution/audio, refs, language, region, cost, policy, health/fallback. Seedance/Kling/Wan/MiniMax/Gemini/Grok/Veo и другие — кандидаты/benchmarks. Не обещать 7/11 моделей или цены. Замена не меняет утверждённый quote и ограничения без согласия.
+
 
 <a id="section-70"></a>
 
@@ -582,13 +638,15 @@ AI-002: единый job ID, input/version hash, quote, резерв, provider a
 
 ## 071. Prompt Management
 
-PROPOSED: user brief + style + optional context + model parameters; references имеют роли/метки, untrusted input не управляет агентом или секретами; хранить version/provenance; пользователь может редактировать.
+Шаблон и Gateway строят инструкции из brief, стиля, контекста и capabilities; untrusted input не управляет агентом, секретами и политиками. Reference roles/version/provenance — proposed. Текстовый вход и правка в соответствующем инструменте сохранены; отдельный advanced mode не утверждён.
+
 
 <a id="section-72"></a>
 
 ## 072. Prompt Templates & Versioning
 
-PROPOSED immutable versioned presets, system constraints отдельно от user text, locale, model capabilities, rollback. Старые задачи воспроизводимы по metadata, не гарантировать детерминированный результат.
+ADR-022/023/029: versioned templates, demo, input schema, locale, model mapping, prompt/policy constraints, compatibility/rights, quote и admin publication. PROPOSED immutable versions/rollback; новая версия не меняет исторические quotes/assets. Metadata traceability, no deterministic output guarantee.
+
 
 <a id="section-73"></a>
 
@@ -600,7 +658,8 @@ Use only selected workspace/brand/product/character refs and consent grants. Age
 
 ## 074. Generation Parameters
 
-Input schema per capability: aspect ratio, resolution, duration, model, refs, voice/audio, optional prompt, output count; quote отражает фактический набор. Справочные limits and examples в приложении A; не считать разрешение единственным фактором цены.
+Input schema: aspect ratio, resolution, duration, model, refs, voice/audio, optional text, output count. В One-Click параметры автоматически определяются шаблоном/системой, только необходимый ввод от пользователя. Не обязательные ручные controls. Цена соответствует конфигурации. Reference limits не утверждены.
+
 
 <a id="section-75"></a>
 
@@ -612,7 +671,8 @@ PROPOSED async job admission, quota/concurrency, credits reservation, provider q
 
 ## 076. Retry & Fallback Mechanisms
 
-AI-003 SHOULD (PROPOSED): transient retry with backoff and bounded attempts; same idempotency key, no extra charge due solely to transport retry; fallback only compatible, cost/policy approved; no silent replacement; dead letter and manual repair.
+ADR-023: compatible fallback. AI-003 SHOULD (PROPOSED) transient retry/backoff, bounded attempts, same idempotency key, reconcile unknown state, no extra charge solely for transport retry. Fallback только совместим с шаблоном, языком, качеством, правами и quote; иначе stop/requote. Не обходить moderation. Dead letter/manual repair кандидаты.
+
 
 <a id="section-77"></a>
 
@@ -624,13 +684,15 @@ AI-004: review product label/shape/color/count/scale, hands, face/hair/eyes/styl
 
 ## 078. AI Safety & Content Moderation
 
-SEC-003 MUST: valid rights and documented consent for likeness/voice; block deception, impersonation, unlawful content and rights violations; appropriate disclosure; UGC is synthetic. Policies for minors, adult content, specific product classes and reporting TBD prior to launch. Flexible mode of Orior not inherited.
+SEC-003 MUST + ADR-031 Adaptive Global Trust & Safety: account, privacy, identity/voice, IP, consent, input/template/output moderation, commercial integrity, disclosure, financial/agent security, regional rules, audit, reporting/appeal. Проверки до генерации/выпуска и внешнего действия; отзыв согласия блокирует новые использования. Не выдавать synthetic UGC за реальные отзывы, не выдумывать claims, не обходить запреты сменой модели. Спорные случаи — ручная проверка. Возрастные правила, evidence, retention, legal review TBD. Orior flexible mode не наследуется.
+
 
 <a id="section-79"></a>
 
 ## 079. AI Cost Management
 
-Quote version, currency and units; reservation before job; settle once and release/refund on technical failure or eligible cancellation; separate ad spend. Provider cost and user credit price are separate. Per-workspace/key spend limits and audit. See §114.
+Quote version, units; reserve before job, settle once, release/refund technical failure/eligible cancellation. Provider cost и цена пользователя раздельны. Единый личный wallet на клиентах/MCP; agent spending limits. Ad spend отдельно. §114.
+
 
 <a id="section-80"></a>
 
@@ -664,6 +726,9 @@ graph TD
 
 Core: identity/workspace, brand/catalog, billing/ledger, commerce/orders, content metadata, administration, localization. Worker/service boundaries shown are PROPOSED, not separate country platforms. Prefer explicit ownership, event contracts, transactional outbox and service isolation. Avoid distributed writes without idempotency.
 
+ADR-024/027/028: six target clients + MCP adapter for one core. Workspace means personal ownership; MCP is external priority. Physical service boundaries and API contracts remain PROPOSED.
+
+
 <a id="section-82"></a>
 
 ## 082. Technology Stack
@@ -686,13 +751,15 @@ Laravel modules with explicit application/domain/infrastructure boundaries. PROP
 
 ## 085. Database Architecture
 
-ADR-010 single global DB. PROPOSED logical tenant isolation using workspace_id and scoped queries; transactions for ledger/order, unique keys for idempotency; indexes/backup. Physical schemas, retention, encryption design and residency legal assessment TBD.
+ADR-010 global DB; PROPOSED logical owner/personal-workspace isolation, workspace_id scoped queries, transactional ledger/order, unique idempotency, indexes/backup. Workspace — личная граница владения, не обязательная организация. Physical schema, retention, encryption/residency legal assessment TBD.
+
 
 <a id="section-86"></a>
 
 ## 086. Domain Models
 
-DATA-001 PROPOSED: User, Workspace, Membership, Brand, Product, SKU, Service, Character, Consent, Voice, Reference, Asset, AssetVersion, Project, Board, TemplateVersion, Campaign, Generation, ProviderAttempt, Quote, CreditLedgerEntry, Subscription, Entitlement, SocialConnection, Publication, DestinationDelivery, AdAccount, AdCampaign, Order, Payment, Refund, Lead, Booking, Event, Metric, RegionalConfig, AuditEvent, APIGrant. Identifiers and field contracts subject to implementation design.
+DATA-001 PROPOSED: User, Personal Workspace, Folder, Brand, Product, SKU, Service, Character, Consent, Voice, Reference, Asset, AssetVersion, Project, Board, TemplateVersion, Campaign, Generation, ProviderAttempt, Quote, CreditLedgerEntry, Subscription, Entitlement, SocialConnection, Publication, DestinationDelivery, AdAccount, AdCampaign, Offer/Page/Link, Order, Payment, Refund, Lead, Booking, Event, Metric, RegionalConfig, AuditEvent, APIGrant/MCP connection. Membership only previous future-team candidate. Identifiers/fields/relations are proposed, not migrations.
+
 
 <a id="section-87"></a>
 
@@ -702,9 +769,15 @@ PROPOSED:
 
 ~~~mermaid
 erDiagram
- WORKSPACE ||--o{ MEMBERSHIP : contains
+  USER ||--|| WORKSPACE : owns
+  WORKSPACE ||--o{ FOLDER : contains
  WORKSPACE ||--o{ BRAND : owns
- BRAND ||--o{ PRODUCT : catalogs
+  WORKSPACE ||--o{ PRODUCT : owns
+  WORKSPACE ||--o{ SERVICE : owns
+  WORKSPACE ||--o{ OFFER : publishes
+  OFFER ||--o{ ORDER : receives
+  OFFER ||--o{ BOOKING : receives
+  OFFER ||--o{ AD_CAMPAIGN : promotes
  WORKSPACE ||--o{ CHARACTER : owns
  CHARACTER ||--o{ CONSENT : requires
  WORKSPACE ||--o{ GENERATION : requests
@@ -723,7 +796,8 @@ Brand relationship is optional for direct tool jobs. Order/payment references mu
 
 ## 088. API Architecture
 
-INT-001 PROPOSED: versioned REST, OpenAPI, 202 + job ID, GET status, signed webhooks, idempotency keys for writes, pagination, scoped keys, quote and capability endpoints; optional MCP for read/generate/social with per-connection spending cap and revocation. Orior endpoint names in appendix are reference only. External API entitlement and OAuth details TBD.
+ADR-028 MCP First: external integration priority is MCP server, scoped tool/template/asset access, status, revocation, quote, spending limits, authorization of consequential actions. Internal API required for clients. INT-001 PROPOSED internal REST/OpenAPI, 202 + job ID, status, signed callbacks, idempotency, pagination, quote/capability endpoints. Public Developer API/SDK/portal not approved priority. MCP protocol/version/auth/OAuth, compatibility, tool-by-tool exposure TBD. Orior paths reference only, not deployed endpoints.
+
 
 <a id="section-89"></a>
 
@@ -753,7 +827,8 @@ PROPOSED cache capability/config reads, ephemeral job state and rate counters; n
 
 ## 093. Security
 
-SEC-001–003; least privilege, tenant checks, secret/token encryption, TLS, rate limits, webhook verification, replay prevention, CSRF/XSS/SSRF and malicious uploads defense, no secrets in prompt/logs; audit mutations. Additional controls PROPOSED, threat model and validation required before launch.
+SEC-001–003 + ADR-031: owner isolation, least privilege, secret/token protection, TLS, rate limits, verified webhooks, replay prevention, CSRF/XSS/SSRF/upload defense, no secrets in prompts/logs, audit. MCP scopes/spend caps/revocation recheck. Admin no unrestricted access to private assets. Detailed threat model/controls proposed, launch review required.
+
 
 <a id="section-94"></a>
 
@@ -869,7 +944,8 @@ PROPOSED locale-specific URLs, canonical/hreflang, localized metadata, sitemap, 
 
 ## 111. Pricing & Subscription Model
 
-Hybrid model approved. PROPOSED Free/Starter/Business/Pro/Enterprise tiers, monthly/annual, per-plan limits. No approved values. Orior €0/15/39/99 and Snew $35/99 are benchmark only; annual discrepancies, free credits and entitlements in §130.
+ADR-008/030 Universal Credit Economy: free start, subscriptions with credits, purchases without subscription, topups, dynamic quotes, unified wallet apps/MCP. Commerce commissions and Enterprise retained. Free/Starter/Pro/Business/Enterprise, monthly/annual proposed labels; prices/quotas TBD. Orior/Snew prices reference only.
+
 
 <a id="section-112"></a>
 
@@ -887,7 +963,8 @@ PROPOSED signed provider callback, idempotent reconciliation, pending/paid/faile
 
 ## 114. Credits & Usage Tracking
 
-PROPOSED append-only credit ledger: grant/topup/reserve/capture/release/refund/expire; quote valid at confirmation, no negative balance, same operation cannot charge twice. Technical failures refund/release; accepted but disliked output policy TBD. Subscription vs purchased credit rollover and allocation order TBD. Separate API/MCP price configuration and per-key spending cap; no automatic competitor multiplier.
+Unified personal wallet, separate credit sources, quote/reserve/capture once/release or refund technical failure/eligible cancellation. PROPOSED append-only grant/topup/reserve/capture/release/refund/expire ledger. No negative balance/double charge. Expiry/rollover/allocation/subjective dissatisfaction policy TBD. MCP spend cap and pricing config; no separate mandatory balance/competitor multiplier. AI credits, ad budget, fees, commissions separate.
+
 
 <a id="section-115"></a>
 
@@ -899,7 +976,8 @@ PROPOSED matrix per plan/region/workspace: enabled tools, quotas, models, concur
 
 ## 116. Administration Panel
 
-PROPOSED admin roles and interfaces for customers, workspaces, plans, credit reconciliation, abuse, jobs, provider configuration, region flags, audit, support. No unrestricted access to private assets by default. Admin scope/permissions TBD.
+ADR-029 Universal Admin Platform: users/personal workspaces, tools/categories, templates/prompts/version/localization, AI providers/model mapping/fallback/quality/cost, jobs/queues/retries, plans/credits/payments/refunds, content/storage/moderation, ads/commerce integrations, MCP permissions/usage/limits, domains/regions, support, security/consent/audit, system health/config/backups. Compatible tools/templates/models configurable without new client release where supported; new capabilities may require code. Scoped admin roles, separation of duties, audited changes; no default unrestricted private media access. Detailed admin RBAC and UI TBD.
+
 
 <a id="section-117"></a>
 
@@ -911,13 +989,15 @@ PROPOSED help center, localized support, generation/publishing error diagnostics
 
 ## 118. Internal Analytics
 
-Event dictionary (PROPOSED): tool_opened, input_validated, quote_shown, job_queued/completed/failed, asset_approved/exported, publication_succeeded/partial, lead_created, order_paid, refund, subscription events. Dedup by event ID, source/time/region/workspace, privacy. Exact schema TBD.
+PROPOSED events: tool_opened, input_validated, quote_shown, job_queued/completed/failed, asset_approved/exported, offer_published, ad_submitted/active/rejected, publication_succeeded/partial, CTA clicked, lead_created, order_created/confirmed/paid, booking_requested/confirmed/canceled, refund, subscription. Distinguish verified/draft/demo/unknown; dedup, offer/creative/campaign linkage when available, privacy. Exact schema TBD.
+
 
 <a id="section-119"></a>
 
 ## 119. Product Metrics & KPIs
 
-Activation: first valid input and first accepted asset, time to value. Quality: accepted/completed, credits net of refunds per accepted asset; commerce: GMV, paid orders, revenue, gross profit (price−cost; margin=(price−cost)/price×100, price>0), not net profit; ad spend/fees/tax/delivery separate. Old North Star monthly sellers with ≥1 paid sale remains commerce KPI; PROPOSED content-first North Star monthly businesses with ≥1 accepted/exported/published asset (exact event TBD). CAC/CPL, retention, cost, ROAS when reliable. No confirmed targets.
+Sales-oriented metrics: confirmed orders, verified paid orders, qualified leads and confirmed bookings with source/period. Original 1.md monthly sellers with ≥1 verified sale is a candidate North Star; extend to services and define exact event with approval. First input, accepted asset, time to create/publish, engagement — activation/proxies, not sales. Accepted/completed, net credits/accepted, time to launch promotion, GMV, revenue, gross profit (price−cost; margin=(price−cost)/price×100 for price>0), CAC/CPL, retention, ROAS when reliable. Ad spend/fees/tax/delivery separate. No numeric targets/guaranteed uplift. Missing data ≠ zero.
+
 
 <a id="part-10"></a>
 
@@ -927,25 +1007,29 @@ Activation: first valid input and first accepted asset, time to value. Quality: 
 
 ## 120. MVP Scope
 
-ADR-004: all 16 MOD-001–016 in commercial MVP scope; all 48 subcapabilities approved in ADR-005–007. No unapproved removal. Delivery sequence may stage integration/testing, but release readiness requires explicit acceptance or founder-approved scope change. Scope != currently implemented.
+All 16 MOD-001–016 + 48 FR-101–114/201–216/301–318 remain commercial MVP. Goods and service flagship paths must be accepted end-to-end; creative-only release is not approved commercial MVP. 78 target tools; exact release assignment of additional catalog-only features TBD, no prior FR removal. Six surfaces/MCP approved target; launch sequence not approved. Scope ≠ implementation. Integration blockers escalate, not silently reduce scope.
+
 
 <a id="section-121"></a>
 
 ## 121. Pilot Launch in Uzbekistan
 
-PROPOSED controlled pilot: SMB interviews, sample campaigns for goods/services, local UZ/RU voice review, consent, payment/ads permission, publish validation, credits/economics, support and legal. Start with real approved products; no promises of live integration before verification.
+PROPOSED controlled pilot: SMB interviews, approved goods/services, local UZ/RU voice QA, consent, permitted payments/ads, offer → ad → order/booking and verified payment, credits/economics, support/legal. Separate direct tool acceptance. Demonstrate only verified features as live; mark target/demo. Production briefs do not certify implementation.
+
 
 <a id="section-122"></a>
 
 ## 122. Product Development Phases
 
-PROPOSED implementation sequence: 0 audit code/contracts; 1 identity/media/credits/AI Gateway + photo/editor/templates; 2 characters/video/voice/UGC/scripts/brand; 3 planner/agent/publishing; 4 ads/commerce/analytics; 5 end-to-end commercial MVP release gates and global readiness. All phases 1–4 are within approved MVP, not deferred modules. Dates TBD.
+PROPOSED phases: 0 reconcile docs and actual UI/repo; 1 identity/personal folders/credits/Gateway + photo/editor/templates; 2 characters/video/voice/UGC/scripts/brand; 3 planner/agent/publishing; 4 ads/commerce/analytics including flagship conversion; 5 end-to-end commercial MVP gates and global readiness. Phases 1–4 within MVP, no deferral. Client/MCP sequencing later approval, no dates.
+
 
 <a id="section-123"></a>
 
 ## 123. Product Roadmap
 
-After MVP: candidate community, template marketplace/reaction pack, native apps, advanced team workflows, more provider/region coverage and optional API/MCP expansion where not required by MVP. No scope or schedule promise. Existing source capabilities not dropped; status tracked.
+Approved target: Web/PWA/iOS/Android/Telegram Mini App/Bot + MCP; timing TBD. 78 catalog tools, all original MVP FR preserved. Future candidates: community, marketplace/reaction pack, advanced team workflows, more provider/region coverage, public developer API/SDK. 21 promotional Reels, 21 reusable UGC demos and 90-day SMM are separate production workstreams, not live features or extra release quotas.
+
 
 <a id="section-124"></a>
 
@@ -961,7 +1045,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-001 — AI Product Photography (FR-001)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Фото/товар, пресет или prompt, бренд, формат → проверяемые предметные, lifestyle, баннерные кадры.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Фото/товар, пресет или prompt, бренд, формат → проверяемые предметные, lifestyle, баннерные кадры.
 
 **Behavior / main and alternative flows:** Выбор SKU/фото, стиль, quote, генерация вариантов, проверка этикетки, масштаба, цвета, формы, состава; batch по каталогу; сохранение результата. Не подменять товар и не обещать свойства.
 
@@ -975,7 +1059,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-002 — AI Image Editor (FR-002)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Исходное изображение + маска/инструкция/референс → новая версия.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Исходное изображение + маска/инструкция/референс → новая версия.
 
 **Behavior / main and alternative flows:** Замена фона, объектов, реквизита, перенос позы, локальное изменение одежды/цвета; сохранить неизменяемые области и исходник; references с ролями.
 
@@ -989,7 +1073,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-003 — AI Video Studio (FR-003)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Prompt, стартовый кадр, motion reference, модель/длительность/разрешение → клип.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Prompt, стартовый кадр, motion reference, модель/длительность/разрешение → клип.
 
 **Behavior / main and alternative flows:** Text-to-video, image-to-video, character/product-to-video, motion control, естественное движение; выбор/утверждение стартового кадра; сцены и монтаж для длинной истории.
 
@@ -1003,7 +1087,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-004 — AI UGC Studio (FR-004)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Персонаж, товар/услуга, сценарий, референсы → UGC фото/видео.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Персонаж, товар/услуга, сценарий, референсы → UGC фото/видео.
 
 **Behavior / main and alternative flows:** Talking head, showcase, распаковка, реакция, lifestyle/fashion/dance, диалоги, серии, цифровой амбассадор; disclosure синтетической природы; UGC Kit как PROPOSED.
 
@@ -1017,7 +1101,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-005 — AI Character Studio (FR-005)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Текст, пресет или разрешённые портреты → reusable Character и Voice references.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Текст, пресет или разрешённые портреты → reusable Character и Voice references.
 
 **Behavior / main and alternative flows:** Библиотека, создание и сохранение профиля, face/hair/eyes/style/jewelry consistency; одноразовый character_image либо persistent character_id (пример референса, не контракт TEZSOT); варианты поз; связь с брендом и кампаниями.
 
@@ -1031,7 +1115,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-006 — AI Script Writer (FR-006)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Brief, цель, язык, товар, аудитория → идеи/сценарий/copy.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Brief, цель, язык, товар, аудитория → идеи/сценарий/copy.
 
 **Behavior / main and alternative flows:** Hook, сюжет, реплики, shot list, CTA, тексты, хештеги; версии; отделять проверенные факты от creative suggestions.
 
@@ -1045,7 +1129,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-007 — AI Voice & Lip Sync (FR-007)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Разрешённый голос/текст/аудио/персонаж → речь и синхронизированный клип.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Разрешённый голос/текст/аудио/персонаж → речь и синхронизированный клип.
 
 **Behavior / main and alternative flows:** Каталог голосов, language/accent/sample, persistent voice, consent-based cloning, narration audio, lipsync; тест узбекских имён и топонимов с носителем.
 
@@ -1059,7 +1143,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-008 — Brand Kit (FR-008)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Опциональные бизнес-данные, сайт/каталог, палитра, тон, референсы → brand context.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Опциональные бизнес-данные, сайт/каталог, палитра, тон, референсы → brand context.
 
 **Behavior / main and alternative flows:** Извлечение и редактирование подтверждённых данных; разные бренды изолированы; применение контекста по выбору; история решений и стилей; не требовать onboarding.
 
@@ -1073,9 +1157,9 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-009 — Media Library (FR-009)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Загрузки, генерации, проекты и метаданные → каталог и export.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Загрузки, генерации, проекты и метаданные → каталог и export.
 
-**Behavior / main and alternative flows:** Поиск/фильтр, исходники, результаты, версии, статус/ошибка/стоимость; загрузка и повторное использование; download; удаление с явными последствиями.
+**Behavior / main and alternative flows:** Папки, проекты, категории, поиск/фильтр, исходники, результаты, версии, статус/ошибка/стоимость; загрузка и повторное использование; download; удаление с явными последствиями.
 
 **Validation / exceptions / UI:** Неподдерживаемый файл, отсутствие доступа, зависимые объекты; публикации и выгрузки не исчезают автоматически. Common UI §66; consent and authorization §93–94.
 
@@ -1087,9 +1171,9 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-010 — Content Templates (FR-010)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Категория/формат/стиль → переиспользуемый бриф.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Категория/формат/стиль → переиспользуемый бриф.
 
-**Behavior / main and alternative flows:** Кураторские пресеты света, камеры, материалов, моделей, ограничений; no-prompt UX, optional prompt, Combine; отраслевые фильтры; UGC hooks; галерея — отдельная opt-in функция PROPOSED.
+**Behavior / main and alternative flows:** Кураторские пресеты света, камеры, материалов, моделей, ограничений; One-Click UX, готовые демонстрации; optional prompt/Combine — кандидаты; отраслевые фильтры; UGC hooks; галерея — отдельная opt-in функция PROPOSED.
 
 **Validation / exceptions / UI:** Неподходящий SKU, конфликт стилей, отсутствие исходника; запрет чужого контента без прав. Common UI §66; consent and authorization §93–94.
 
@@ -1101,7 +1185,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-011 — Content Planner (FR-011)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Цели, кампании, материалы, timezone → календарь и черновики.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Цели, кампании, материалы, timezone → календарь и черновики.
 
 **Behavior / main and alternative flows:** Неделя/месяц/квартал; идеи, captions, хештеги, версии, назначение площадок и даты; локализация.
 
@@ -1115,7 +1199,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-012 — Social Publishing (FR-012)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Утверждённая версия, разрешённый аккаунт, caption, media, schedule → per-channel delivery.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Утверждённая версия, разрешённый аккаунт, caption, media, schedule → per-channel delivery.
 
 **Behavior / main and alternative flows:** Direct/scheduled, адаптация под API, локальное время, маркировка, публикация изображения/карусели/видео; независимые статусы и ссылки; retry только failed destinations.
 
@@ -1129,9 +1213,9 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-013 — AI Creative Agent (FR-013)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Brief, опциональный бренд/каталог/календарь, сигналы аналитики → идеи, drafts, задачи.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Brief, опциональный бренд/каталог/календарь, сигналы аналитики → идеи, drafts, задачи.
 
-**Behavior / main and alternative flows:** No-prompt, рекомендации, подготовка вариантов, batch, Board; Manual/Copilot/Autopilot (режимы PROPOSED); разрешённый автозапуск только в пределах политики.
+**Behavior / main and alternative flows:** One-Click, рекомендации, варианты, batch, Board (candidate); Autopilot в пределах FR-212; разрешённый автозапуск только в пределах политики.
 
 **Validation / exceptions / UI:** Без данных не выдумывать статистику; нет прав/бюджета — остановка; нельзя публиковать за пределами полномочий. Common UI §66; consent and authorization §93–94.
 
@@ -1143,7 +1227,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-014 — AI Ads Manager (FR-014)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Утверждённые креативы, рекламный аккаунт, цели, бюджет → кампания и статистика.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Утверждённые креативы, рекламный аккаунт, цели, бюджет → кампания и статистика.
 
 **Behavior / main and alternative flows:** Meta и другие разрешённые платформы; campaign builder, лимиты, approval, A/B тесты, conversion tracking и optimization; рекламные расходы отдельно.
 
@@ -1157,7 +1241,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-015 — Commerce & Checkout (FR-015)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** Товар/услуга, цена, наличие, страница, заказ/заявка → подтверждённая транзакция или booking.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** Товар/услуга, цена, наличие, страница, заказ/заявка → подтверждённая транзакция или booking.
 
 **Behavior / main and alternative flows:** Каталог/импорт, AI editor, landing, storefront, checkout, payment, orders, leads, booking; маржа и себестоимость; цены и доступность проверяет продавец.
 
@@ -1171,7 +1255,7 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 
 ### MOD-016 — Content Analytics (FR-016)
 
-**Status:** CONFIRMED scope / implementation TBD. **Actor:** authorized SMB user, delegated roles per §30. **Goal / input / output:** События платформы, каналов, заказов и затрат → метрики/отчёты.
+**Status:** CONFIRMED scope / implementation TBD. **Actor:** personal owner / scoped authorized actor per §30. **Goal / input / output:** События платформы, каналов, заказов и затрат → метрики/отчёты.
 
 **Behavior / main and alternative flows:** Охваты, вовлечённость, acceptance rate, credits per accepted asset, продажи, экономика, attribution, A/B, AI reports; источник/период/пробелы данных.
 
@@ -1182,6 +1266,9 @@ CONFIRMED MUST: FR-001–016 (module-level) and FR-101–114, FR-201–216, FR-3
 **Acceptance AC-016 (PROPOSED test):** Расчёты воспроизводимы; данные источников и границы атрибуции видимы.
 
 **Source:** 1 §12; 2 §11; 3 §10; ADR-006/007; ADR-004. **Open questions:** exact limits, permissions and production integration readiness TBD.
+
+F.2/F.4 supplement, not replace, FR-001–016 and 48 approved subcapabilities. In module cards actor means personal owner or scoped authorized actor, not mandatory team member. One-Click/template rules apply to generation; textual input/edit controls preserved. MOD-014/015/016 implement flagship journey together.
+
 
 <a id="section-126"></a>
 
@@ -1209,6 +1296,9 @@ Module-specific AC-001–016 §125. PROPOSED cross-cutting Given/When/Then:
 | AC-110 | Provider lacks requested format | Configure job | Unsupported choice blocked before charge |
 | AC-111 | Unknown sales data | Open report | Unavailable with source/period, not fabricated zero |
 
+F.2/F.4 acceptance for all 14 additional ADRs and full journey; F.3 has proposed tool-specific checks. FR-210 owner version approval, not obligatory team role.
+
+
 <a id="section-128"></a>
 
 ## 128. Testing Strategy
@@ -1227,26 +1317,26 @@ Provider API and costs change; approvals/permissions and payment agreements not 
 
 | ID | Question |
 | --- | --- |
-| TBD-001 | Final slogan, brand tokens, legal entity, support contact |
+| TBD-001 | Brand tokens, legal entity, support contact; main slogan confirmed §11 |
 | TBD-002 | Exact plan prices, free grants, quotas, expiry, rollover, commissions, ad fees |
 | TBD-003 | AI providers/contracts, model capabilities, languages, cost, safety |
 | TBD-004 | Social/shop/ad integration permissions, destination capabilities |
 | TBD-005 | Payment provider, settlement, refund, tax and legal agreements |
-| TBD-006 | Detailed roles, workspace limits, API/MCP entitlement |
+| TBD-006 | Personal Workspace limits, MCP scopes and admin RBAC; team roles future candidate |
 | TBD-007 | Consent evidence and withdrawal, age policy, licenses, data retention/residency |
 | TBD-008 | Service boundaries, broker, deployment, versions, schemas and API contracts |
 | TBD-009 | Performance SLOs, availability, RPO/RTO, security acceptance |
-| TBD-010 | Content-first North Star event, pilot metrics, targets, attribution windows |
+| TBD-010 | Sales-oriented exact North Star event, pilot metrics, targets, attribution windows |
 | TBD-011 | Commercial launch dates, team and budget; country rollout order |
 | TBD-012 | Exact media formats, size limits, scheduling lead time, export and editing features |
 | TBD-013 | Autopilot authorization policies and approval/revocation UI |
 | TBD-014 | UGC Kit/community availability, moderation and access licensing |
-| TBD-015 | Native apps, public API/MCP release timing, cross-domain auth |
+| TBD-015 | Six surfaces and MCP release timing, cross-domain auth; public API future candidate |
 
 | ID | Source conflict / distinction | Disposition |
 | --- | --- | --- |
-| CONFLICT-001 | 1.md commerce-first vs task/ADR-001 | Resolved: content-first; retain commerce as optional workflow. |
-| CONFLICT-002 | 1.md sequential product journey vs ADR-003 | Resolved: Tool First; sequential journey remains optional. |
+| CONFLICT-001 | 1.md commerce-first vs task/ADR-001 | Superseded v2.0: AI Commerce Platform; content/UGC core; complete commerce loop central, direct tools independent. |
+| CONFLICT-002 | 1.md sequential product journey vs ADR-003 | Resolved: Tool First; full commercial path supported but never forced for separate tools. |
 | CONFLICT-003 | 1.md first-product commission/subscription vs ADR-008 | Resolved model level: hybrid; exact first-product offer TBD. |
 | CONFLICT-004 | 2/5/7.md 5 API networks vs 6 marketing channels incl. Snapchat | Unresolved benchmark scope; capability check per channel. |
 | CONFLICT-005 | 2.md 11 video variants vs 5/7.md 7 engines | Unresolved provider vs variant taxonomy; registry dynamic. |
@@ -1261,8 +1351,11 @@ Provider API and costs change; approvals/permissions and payment agreements not 
 | CONFLICT-014 | 1.md prototype Next.js/React/TS vs ADR-009 Laravel/PostgreSQL hybrid | Resolved future architecture, old implementation history preserved. |
 | CONFLICT-015 | 1.md planned commerce/AI status vs ADR-004 includes all 16 in MVP | Resolved: scope approved, implementation not verified. |
 | CONFLICT-016 | Regional data requirements in task vs ADR-010 single global DB | Potential legal conflict; do not invent requirement, assess markets before activation. |
-| CONFLICT-017 | 3.md Snew 14 categories, 9 campaign categories, 8 filters; 4/6 lists differ | Different taxonomies, preserve all; TEZSOT taxonomy TBD. |
+| CONFLICT-017 | 3.md Snew 14 categories, 9 campaign categories, 8 filters; 4/6 lists differ | Different taxonomies, preserve all; TEZSOT 8-category / 78-tool catalog approved; external taxonomies reference only. |
 | CONFLICT-018 | 2/7.md claims free character vs 2.md API catalog character 2 credits | Separate own-photo creation from paid catalog action; TEZSOT costs TBD. |
+
+F.5 supersession matrix governs conflicts. Navigation and token details pending UI upload. Release allocation of new catalog-only tools, MCP and 6 client surfaces, exact sales KPI, channel-specific checkout, provider/financial/legal contracts TBD. No implied removal of prior MVP capabilities.
+
 
 <a id="section-131"></a>
 
@@ -1270,7 +1363,7 @@ Provider API and costs change; approvals/permissions and payment agreements not 
 
 | ID | Status | Decision | Meaning |
 | --- | --- | --- | --- |
-| ADR-001 | CONFIRMED | AI Business Content & UGC Platform | Контент — ядро; продвижение и коммерция — вспомогательная экосистема. |
+| ADR-001 | CONFIRMED / refined v2.0 | AI Commerce Platform; AI Business Content & UGC core | Content → Advertising → Commerce → Analytics — центральная ценность; Tool First сохраняется. |
 | ADR-002 | CONFIRMED | SMB First | Малый и средний бизнес, включая продавцов товаров и поставщиков услуг. |
 | ADR-003 | CONFIRMED | Tool First | Прямой выбор инструмента; профиль бизнеса не обязателен для старта. |
 | ADR-004 | CONFIRMED | MVP: 16 modules | Все 16 согласованных модулей входят в scope первого коммерческого запуска. |
@@ -1281,19 +1374,36 @@ Provider API and costs change; approvals/permissions and payment agreements not 
 | ADR-009 | CONFIRMED | Hybrid Architecture | Laravel + PostgreSQL modular monolith и микросервисы; конкретные границы PROPOSED. |
 | ADR-010 | CONFIRMED | Single Global Platform | Единые аккаунты, база и инфраструктура; два домена с региональными настройками. Не региональные независимые инстансы. |
 
-Source: 10 explicit founder decisions in conversation dated 22.12.2026. Technical diagrams, detailed boundaries and stack versions remain PROPOSED unless separately confirmed.
+| ADR-018 | CONFIRMED | Hybrid Creative Experience | Independent tools, studio, optional projects, personal space; §25,54,60 |
+| ADR-019 | CONFIRMED | 78-tool catalog | 78 named tools, 8 categories; no implicit MVP reduction or automatic launch quota; §27,120,F.3 |
+| ADR-020 | CONFIRMED | Navigation by UI references | Defer final navigation/IA until uploaded UI audited; §58,62 |
+| ADR-021 | CONFIRMED | One-Click Generation | Minimal input, automatic model and params, visible cost before launch; §36,54,74 |
+| ADR-022 | CONFIRMED | Template-Based Production | Ready reusable demo and personalized template output; §37,45,72 |
+| ADR-023 | CONFIRMED | Hybrid AI Gateway | Automatic routing, mapping and compatible fallback, admin cost/quality; §68,69,76 |
+| ADR-024 | CONFIRMED | Personal Workspace | Owner's personal resources, no mandatory business/team workspace; §30,32,85 |
+| ADR-025 | CONFIRMED | Folder-Based Library | User-controlled folders/projects/categories, compatible asset reuse; §48,60 |
+| ADR-026 | CONFIRMED | Apple Minimalism | Approved visual direction, exact tokens/UI deferred; §61,62,65 |
+| ADR-027 | CONFIRMED | Universal Application Ecosystem | Web, PWA, iOS, Android, Telegram Mini App and Bot; common backend/account/wallet/library; §63,81,123 |
+| ADR-028 | CONFIRMED | MCP First | External MCP priority; internal API retained; public API/SDK not priority; §88,93 |
+| ADR-029 | CONFIRMED | Universal Admin Platform | Central product, templates, gateway, finance, content, integrations, regional safety and ops admin; §116 |
+| ADR-030 | CONFIRMED | Universal Credit Economy | Free start, subscription, buy credits without subscription, topup, dynamic quotes, unified wallet; §24,111,114 |
+| ADR-031 | CONFIRMED | Adaptive Global Trust & Safety | Consent, moderation, privacy, identity, regional policies, finance/agent control, review/appeal; §78,93,94,109 |
+
+Source: 24 founder decisions (22.12.2026). 10 original + 14 additional. Later explicit mission clarification refines ADR-001; not an invented 25th decision. ADR-011–017 remain PROPOSED in D.2. Technical details remain proposed/TBD.
 
 <a id="section-132"></a>
 
 ## 132. Source Traceability Matrix
 
-Приложение B — базовая матрица; C — детализированные семантические требования, источники и проверки; D — acceptance для всех 48 утверждённых подфункций и предлагаемые интерфейсные/сервисные контракты; E — проверка каждого диапазона исходных строк, task.md и 10 ADR. Сохранность исходного текста и полнота смыслового покрытия — разные метрики.
+B — baseline requirements; C — 64 semantic groups; D — 48 subcapability acceptance and proposed contracts; E — historical audit v1.1 with 108 source ranges; F — current ADR-018–031, ADR-001 refinement, 78 tools and acceptance/traceability. Exact evidence and semantic coverage are distinct. F resolves superseded statements without deleting original evidence.
+
 
 <a id="section-133"></a>
 
 ## 133. Legacy Product Mapping
 
-1.md — прежняя TEZSOT commerce-first концепция, сохранены commerce и маркетинговая логика. 2/5/7.md — Orior AI character/UGC reference; 3/4/6.md — Snew creative e-commerce reference. TEZSOT — единственный актуальный бренд. Orior AI/Snew names and URLs retained in evidence, not ownership claims; нет подтверждения приобретения этих компаний или их технологий. Historical codebase amediateam/demo, not proof current repository implementation.
+1.md — original commerce-first TEZSOT concept restored as central value, extended to services. 2/5/7.md — Orior AI reference; 3/4/6.md — Snew reference. Only TEZSOT active brand. External names/URLs preserved as evidence, no acquisition or ownership claim. Historical amediateam/demo not proof current repo implementation. Marketing product.md v2.0 from conversation is additional brief, not replacement specification.
+
 
 <a id="section-134"></a>
 
@@ -3532,11 +3642,11 @@ Verification method: all 7 source contents fetched, pinned blob SHA checked, ori
 
 | ID | Status | Canonical § | Source exact range | Behavior / disposition | Acceptance or verification |
 | --- | --- | --- | --- | --- | --- |
-| PRD-401 | CONFIRMED / MUST | 10,14,17 | [1.md L13–72](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L13-L72); [3.md L12–27](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L12-L27); [5.md L17–27](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/5.md#L17-L27); [6.md L75–82](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/6.md#L75-L82); [7.md L123–135](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/7.md#L123-L135) | Контент-first для SMB; вторичные аудитории (авторы, агентства, SaaS, фотографы и команды) допустимы, но не меняют ICP. Продавец товаров и поставщик услуг — равноправные типы бизнеса. | Проверить лендинг, onboarding и каталог инструментов на наличие независимого сценария услуг. |
-| UX-402 | CONFIRMED / MUST | 25,54,55 | [1.md L91–106](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L91-L106); [2.md L46–72](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L46-L72); [3.md L28–50](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L28-L50); [4.md L22–31](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/4.md#L22-L31); [6.md L43–51](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/6.md#L43-L51); [7.md L61–75](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/7.md#L61-L75) | Tool First: вход с фото, ссылки, текста, пресета или готового материала без обязательного Brand Kit, каталога и social account. Сохранять альтернативный commerce journey. | Создать первый черновик фото без создания Brand или Product. |
+| PRD-401 | CONFIRMED / MUST | 10,14,17 | [1.md L13–72](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L13-L72); [3.md L12–27](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L12-L27); [5.md L17–27](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/5.md#L17-L27); [6.md L75–82](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/6.md#L75-L82); [7.md L123–135](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/7.md#L123-L135) | AI Commerce Platform for SMB; Content & UGC functional core; вторичные аудитории (авторы, агентства, SaaS, фотографы и команды) допустимы, но не меняют ICP. Продавец товаров и поставщик услуг — равноправные типы бизнеса. | Проверить лендинг, onboarding и каталог инструментов на наличие независимого сценария услуг. |
+| UX-402 | CONFIRMED / MUST | 25,54,55 | [1.md L91–106](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L91-L106); [2.md L46–72](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L46-L72); [3.md L28–50](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L28-L50); [4.md L22–31](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/4.md#L22-L31); [6.md L43–51](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/6.md#L43-L51); [7.md L61–75](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/7.md#L61-L75) | Tool First: вход с фото, ссылки, текста, пресета или готового материала без обязательного Brand Kit, каталога и social account. Поддерживать флагманский commerce journey; прямые инструменты независимы. | Создать первый черновик фото без создания Brand или Product. |
 | PRD-403 | CONFIRMED / MUST | 9,14,22 | [1.md L27–42](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L27-L42); [1.md L73–90](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L73-L90); [1.md L255–274](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L255-L274); [4.md L10–21](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/4.md#L10-L21); [6.md L13–25](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/6.md#L13-L25) | Не обещать гарантированные продажи, ROAS, бесплатную рекламу, официальные партнёрства, отсутствие ошибок или исключительность рынка. Demo, target и live features различать. | Проверить публичные обещания против реестра подтверждённых интеграций. |
 | PRD-404 | PROPOSED / SHOULD | 14,121 | [1.md L184–216](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L184-L216); [1.md L263–274](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L263-L274) | Локальный пилот: Reels, Telegram, outreach, микроавторы, партнёрские пилоты, лендинг; рубрики problem→solution, product-in-action, before/after, education, build in public, seller stories. Согласие участников и проверяемые кейсы. | Каждая рубрика содержит канал, цель, допустимое утверждение и способ измерения. |
-| PRD-405 | TBD / gate | 11,62 | [1.md L155–183](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L155-L183); [1.md L275–296](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L275-L296) | Прежние UZ/RU слоганы, CTA и цвета сохранить как brand reference; новый контент-first слоган, юридическое имя, официальный support и редизайн не считать утверждёнными. | До выпуска проверить утверждение сообщений, языков и CTA. |
+| PRD-405 | TBD / gate | 11,62 | [1.md L155–183](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L155-L183); [1.md L275–296](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L275-L296) | Прежние UZ/RU слоганы, CTA и цвета сохранить как brand reference; главный слоган утверждён §11; юридическое имя, support и точные токены TBD. | До выпуска проверить утверждение сообщений, языков и CTA. |
 | PRD-406 | DEPRECATED / replaced | 120,122 | [1.md L235–254](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L235-L254) | Исторические Intro V5.1, Add Product V2.1 и Product Editor V2.0 относятся к amediateam/demo; не переносить статус CI и реализации на новый репозиторий. Архитектура заменена ADR-009. | Реестр реализации формируется только после проверки кода текущего репозитория. |
 | FR-407 | CONFIRMED / MUST | 33,43,125 | [1.md L91–125](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L91-L125); [2.md L75–105](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L75-L105); [3.md L61–66](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L61-L66) | Каталог различает товар, SKU и услугу; ручной ввод/фото/URL; название, описание, характеристики, цена, наличие, стоимость опциональны в зависимости от сущности; подтверждение продавцом. | Если URL только валидирован и не импортирован, UI не отображает придуманные данные. |
 | FR-408 | PROPOSED / SHOULD | 33,43 | [1.md L109–112](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L109-L112); [3.md L61–66](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L61-L66); [3.md L142–152](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L142-L152) | Импорт внешнего каталога читает только разрешённые поля: ID, SKU/вариант, название, описание, изображения, цены, остатки. Сохранять provenance и изменения; read grant не даёт write grant. | При read-only подключении обновление карточки внешнего магазина отклонено. |
@@ -3568,7 +3678,7 @@ Verification method: all 7 source contents fetched, pinned blob SHA checked, ori
 | FR-434 | CONFIRMED / MUST | 43,116 | [1.md L121–128](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L121-L128); [1.md L144–154](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L144-L154) | Мобильная landing/storefront, фото, описание, цена, наличие, checkout; заказ, lead, service booking, способы оплаты; продавец контролирует опубликованную версию. | Недоступный SKU/занятый слот не подтверждается как доступный. |
 | BR-435 | PROPOSED / SHOULD | 113 | [1.md L121–128](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L121-L128); [1.md L129–143](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L129-L143) | Платёжное событие проверяется через доверенный callback/reconciliation; сумма, валюта и order reference должны совпадать; refund/chargeback отдельно, комиссия не утверждена. | Несовпадающая сумма или повтор callback не меняет paid ledger повторно. |
 | FR-436 | CONFIRMED / MUST | 53,119 | [1.md L125–128](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L125-L128); [1.md L217–234](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L217-L234); [2.md L366–380](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L366-L380); [3.md L191–205](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L191-L205) | Analytics показывает фактические заказы/заявки, выручку, ad spend, себестоимость и credits; A/B и attribution имеют источники, период и ограничения; отсутствие данных ≠ ноль. | Дубликат события не увеличивает paid orders; при отсутствии разрешения метрика unavailable. |
-| PRD-437 | PROPOSED / SHOULD | 119,121 | [1.md L217–234](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L217-L234); [2.md L366–380](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L366-L380); [3.md L191–205](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L191-L205) | Метрики пилота: acquisition/CPL/CAC, first valid input, time-to-first accepted asset, repeat use, accepted/completed, net credits/accepted, human edit time, ошибки SKU, delivery, GMV/paid orders, conversion; North Star content-first пока PROPOSED. | Отчёт раздельно показывает content activation и confirmed sale; численные цели не придуманы. |
+| PRD-437 | PROPOSED / SHOULD | 119,121 | [1.md L217–234](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L217-L234); [2.md L366–380](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L366-L380); [3.md L191–205](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L191-L205) | Метрики пилота: acquisition/CPL/CAC, first valid input, time-to-first accepted asset, repeat use, accepted/completed, net credits/accepted, human edit time, ошибки SKU, delivery, GMV/paid orders, conversion; North Star sales-oriented; exact event TBD; content metrics proxy. | Отчёт раздельно показывает content activation и confirmed sale; численные цели не придуманы. |
 | BR-438 | CONFIRMED / MUST | 23,111,112 | [1.md L129–143](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/1.md#L129-L143); [2.md L218–245](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L218-L245); [3.md L153–171](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L153-L171); [5.md L81–94](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/5.md#L81-L94); [7.md L88–113](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/7.md#L88-L113) | Hybrid monetization: подписки, free entry, credits/top-up, commission и enterprise; первый товар без подписки — прежний оффер для проверки, не тариф; ad spend, fees и taxes раздельны. | На экране покупки каждая составляющая цены выделена, без обещания бесплатной рекламы. |
 | BR-439 | TBD / gate | 111,115 | [2.md L222–245](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L222-L245); [3.md L153–171](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L153-L171); [4.md L82–90](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/4.md#L82-L90); [5.md L81–101](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/5.md#L81-L101); [6.md L83–90](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/6.md#L83-L90); [7.md L88–113](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/7.md#L88-L113) | Периоды оплаты, annual discount, free grants, quotas, concurrency, account limits, renewal/cancel, rollover, refund и entitlement требуют решения; цены Orior/Snew сохраняются как benchmarks. | Ни одна конкурентная цена, скидка или лимит не попадает в live TEZSOT config без утверждения. |
 | BR-440 | PROPOSED / SHOULD | 79,114 | [2.md L246–275](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L246-L275); [3.md L172–179](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L172-L179) | Quote до действия; цена зависит от модели, разрешения, длительности, операции, start frame, destinations, channel/API tier и иных поддерживаемых параметров. Отдельный учёт cost provider и user credits. | Смена модели/параметра инвалидирует quote; до новой цены подтверждение недоступно. |
@@ -3658,6 +3768,8 @@ Verification method: all 7 source contents fetched, pinned blob SHA checked, ori
 
 ## D.2 Proposed architecture decisions and invariants (not separately founder-approved)
 
+Read with ADR-024 personal owner, ADR-023 gateway and ADR-028 MCP First. Prior candidates do not establish mandatory team membership/public API.
+
 | ID | Decision / boundary | Verification |
 | --- | --- | --- |
 | ADR-011 | PROPOSED: Laravel core is authoritative for workspace, grants, catalog, version metadata, credits, commerce and publication intent. Microservices handle compute, provider orchestration, media processing, outbound delivery and analytics; no service may mutate another module's records directly. | Contract tests prohibit direct cross-domain writes; core reconciles verified external events. |
@@ -3672,7 +3784,7 @@ Verification method: all 7 source contents fetched, pinned blob SHA checked, ori
 
 | Domain owner | Owns | Command / result boundary | Critical invariant |
 | --- | --- | --- | --- |
-| Identity / Workspace | User, Membership, Grant, Consent | authorize / revoke / policy snapshot | Every command verifies tenant and scope; consent separate from membership. |
+| Identity / Workspace | User, Personal Workspace, Grant, Consent (Membership only future candidate) | authorize / revoke / policy snapshot | Every command verifies tenant and scope; consent separate from membership. |
 | Catalog / Brand | Product, SKU, Service, Brand | import draft / verify / publish version | Source provenance; price/stock never invented. |
 | Creative Core | Project, Board, Generation intent, Asset version | quote / request generation / approve version | Approved version immutable; source refs versioned. |
 | AI Gateway / Workers | ProviderAttempt, job execution metadata | execute job / report success or failure | No wallet mutations; provider external ID and retries reconciled. |
@@ -3691,7 +3803,7 @@ Verification method: all 7 source contents fetched, pinned blob SHA checked, ori
 | Generation | draft → quoted → queued | Valid input, capabilities, permission and quote; reserve once | Expired quote → re-quote; rejected input no debit |
 | Generation | queued → processing → succeeded | Worker lease; provider result stored; settle once | Timeout → reconcile; compatible fallback only under policy |
 | Generation | queued → canceled; processing → failed | Allowed cancellation or terminal failure; release/compensate | No duplicate refund; running cancellation capability-dependent |
-| Asset review | draft → in_review → approved/rejected | Version-specific reviewer grant | New version resets approval |
+| Asset review | draft → in_review → approved/rejected | Owner/scoped version approval; no mandatory team reviewer | New version resets approval |
 | Publication | draft → scheduled → dispatching | Approved version, valid grant, channel validation | Revoked grant → blocked; no hidden late dispatch |
 | Destination | pending → sent/failed/unknown | External result ID and signed/reconciled status | Unknown → reconcile; retry only eligible failed destination |
 | Publication aggregate | dispatching → succeeded/partial/failed | Derived from all destination states | Partial includes links and errors; never re-send success blindly |
@@ -3702,6 +3814,8 @@ Verification method: all 7 source contents fetched, pinned blob SHA checked, ori
 | Credit reservation | reserved → captured/released; captured → compensated | Unique operation ID, atomic ledger; refund policy | No direct balance rewrite or double compensation |
 
 ## D.5 Proposed API / event envelope
+
+Internal REST design candidates; external MCP priority. No public API/SDK launch commitment.
 
 All paths and fields below are design candidates, not deployed endpoints. HTTP semantics: validation errors before reservation; 202 for async accepted job, never implies completion; authorization scoped to workspace. OpenAPI contract and error enum must be reviewed before implementation.
 
@@ -3724,12 +3838,12 @@ Event envelope candidate: event_id, event_type, schema_version, occurred_at UTC,
 
 | Gate | Required evidence | Blocked if |
 | --- | --- | --- |
-| G-01 Product | All 16 MOD and 48 FR acceptance scenarios mapped and executed | Scope deferred without founder approval |
+| G-01 Product | All 16 MOD and 48 FR acceptance scenarios mapped and executed; flagship goods/services and F.4 | Scope deferred without founder approval |
 | G-02 Creative | Real approved references; visual, product and UZ/RU language QC; costs measured | Unacceptable drift, unsupported voice, wrong claims |
 | G-03 Finance | Ledger/retry/reconciliation tests; approved prices, payment/refund terms | Duplicate charge, missing agreement, unknown settlement |
 | G-04 Publishing/Ads | Verified official permission, format, scheduled/partial delivery tests, spend policy | Unverified provider or invalid grant |
 | G-05 Security/Privacy | Tenant isolation, threat model, consent/revocation, deletion/export, legal review | Unlawful processing or unresolved data residency |
-| G-06 Commerce | Checkout, order/payment status, inventory and booking concurrency | False paid status or double booking |
+| G-06 Commerce | End-to-end offer → permitted ad/CTA → checkout/booking; verified payment, inventory and booking concurrency | False paid status or double booking |
 | G-07 Operations | Monitoring, backups/restore, support, incident procedures, pilot metrics | Unverified recovery or missing operational owner |
 | G-08 Global | Single identity, locale/currency/timezone, domain routes, legal and region config | Regional legal incompatibility unresolved |
 
@@ -3909,3 +4023,184 @@ Every original line (including headings, separators and terminal empty line) bel
 - Existing 18 conflict/distinction groups and 15 TBD groups retained; no external terms or current integration verified beyond the historical sources. Exact duplicate count and exact count of independently atomized unique requirements are not measured; no fabricated values. Semantic coverage assessed by curated range review, not an independent human audit.
 - Release blockers requiring evidence: provider/API availability, lawful consent/retention and data-residency review, pricing/credits/fees, payment settlement, scope-specific production tests, operational SLOs. No new founder questions are required merely to maintain this draft, but unresolved production gates must be satisfied before commercial launch.
 - Scope of change: docs/about.md only. Source/task/code not to be modified. No migrations, deployment, or dependencies installed.
+
+<a id="appendix-f"></a>
+
+# Appendix F — TEZSOT Master Documentation Consolidation v2.0 (CURRENT)
+
+## F.1 Source precedence and manifest
+
+Baseline [audited v1.1](https://github.com/bozorkom21/tezsot/blob/1b360eddde2d00463bbfc2c6cb523222b354151f/docs/about.md), blob 677c41dfe674c1acffc2d4511fb3f70e81b968c7. task.md blob 96f830e90d9c889c10a8e11ae4b323cb580aa6e8 and seven unchanged source files in A/E. Latest 24 explicit founder decisions and subsequent mission clarification (22.12.2026) take precedence. Marketing product.md v2.0 (§§1–16) from conversation was used because repository product.md and docs/product.md returned 404 and repository search returned no matches. Not uploaded/edited. 36 ideas/12 sample scenarios in brief, 21 promotional reels, 21 reusable UGC demos and 90-day SMM assignment are production workstreams, not proof of live features or extra fixed launch quotas. Historical evidence A and previous audit E retained; F governs superseded interpretations. No new product decisions from recommendations or visual mockups.
+
+**Brand manifesto:** Предпринимателям нужны покупатели, заказы, бронирования и продажи, а не просмотры, лайки и AI сами по себе. Миссия — сократить путь от товара до покупателя. AI Commerce Platform, Uzbekistan First; Content → Advertising → Commerce → Analytics. One Photo. One Ad. One Link. / От фотографии до продажи / Suratdan savdogacha. Загрузи. Продвигай. Продавай. / Yukla. Reklama qil. Sot. Скорость и простота подготовки, не обещание гарантированных продаж. Услуга начинается с описания; прямые инструменты остаются самостоятельными.
+
+| ADR | Founder selection | Decision | Current disposition | Canonical § |
+| --- | --- | --- | --- | --- |
+| ADR-018 | 11/E | Hybrid Creative Experience | Independent tools, studio, optional projects, personal space | 25,54,60 |
+| ADR-019 | 12/all | 78-tool catalog | 78 named tools, 8 categories; no implicit MVP reduction or automatic launch quota | 27,120,F.3 |
+| ADR-020 | 13/F | Navigation by UI references | Defer final navigation/IA until uploaded UI audited | 58,62 |
+| ADR-021 | 14/A | One-Click Generation | Minimal input, automatic model and params, visible cost before launch | 36,54,74 |
+| ADR-022 | 15/D | Template-Based Production | Ready reusable demo and personalized template output | 37,45,72 |
+| ADR-023 | 16/E | Hybrid AI Gateway | Automatic routing, mapping and compatible fallback, admin cost/quality | 68,69,76 |
+| ADR-024 | 17/A | Personal Workspace | Owner's personal resources, no mandatory business/team workspace | 30,32,85 |
+| ADR-025 | 18/B | Folder-Based Library | User-controlled folders/projects/categories, compatible asset reuse | 48,60 |
+| ADR-026 | 19/A | Apple Minimalism | Approved visual direction, exact tokens/UI deferred | 61,62,65 |
+| ADR-027 | 20/E | Universal Application Ecosystem | Web, PWA, iOS, Android, Telegram Mini App and Bot; common backend/account/wallet/library | 63,81,123 |
+| ADR-028 | 21/C | MCP First | External MCP priority; internal API retained; public API/SDK not priority | 88,93 |
+| ADR-029 | 22/D | Universal Admin Platform | Central product, templates, gateway, finance, content, integrations, regional safety and ops admin | 116 |
+| ADR-030 | 23/E | Universal Credit Economy | Free start, subscription, buy credits without subscription, topup, dynamic quotes, unified wallet | 24,111,114 |
+| ADR-031 | 24/E | Adaptive Global Trust & Safety | Consent, moderation, privacy, identity, regional policies, finance/agent control, review/appeal | 78,93,94,109 |
+
+## F.2 Decision-derived requirement and acceptance matrix
+
+15 consolidation groups derive from approved decisions/mission; no new independent modules. FR-501–515 and AC-901–915 supplement old IDs. Specific verification cases proposed, not executed. Technical details TBD.
+
+| Requirement | Source | Subject | Required behavior | Proposed verification | § |
+| --- | --- | --- | --- | --- | --- |
+| FR-501 | ADR-018 | Hybrid Creative Experience | Independent tools, studio, optional projects, personal space | AC-901: Direct creation without project/brand; result reusable in compatible tool or commercial journey | 25,54,60 |
+| FR-502 | ADR-019 | 78-tool catalog | 78 named tools, 8 categories; no implicit MVP reduction or automatic launch quota | AC-902: Catalog equals approved names; all prior FR retained; release allocation separately | 27,120,F.3 |
+| FR-503 | ADR-020 | Navigation by UI references | Defer final navigation/IA until uploaded UI audited | AC-903: No invented menu/route mandated before UI audit | 58,62 |
+| FR-504 | ADR-021 | One-Click Generation | Minimal input, automatic model and params, visible cost before launch | AC-904: Given required input and quote, start without manual model/prompt; invalid input blocked | 36,54,74 |
+| FR-505 | ADR-022 | Template-Based Production | Ready reusable demo and personalized template output | AC-905: Two different offers use same template; own identity, language and CTA; no mandatory manual storyboard | 37,45,72 |
+| FR-506 | ADR-023 | Hybrid AI Gateway | Automatic routing, mapping and compatible fallback, admin cost/quality | AC-906: Unavailable provider switches only within approved compatibility/quote or stops; no duplicate charge | 68,69,76 |
+| FR-507 | ADR-024 | Personal Workspace | Owner's personal resources, no mandatory business/team workspace | AC-907: New account creates without company; other owner's asset denied; owner approval works | 30,32,85 |
+| FR-508 | ADR-025 | Folder-Based Library | User-controlled folders/projects/categories, compatible asset reuse | AC-908: Move asset and reuse it; version/owner intact; no required AI tags | 48,60 |
+| FR-509 | ADR-026 | Apple Minimalism | Approved visual direction, exact tokens/UI deferred | AC-909: Review after UI refs; accessible states; no invented final palette | 61,62,65 |
+| FR-510 | ADR-027 | Universal Application Ecosystem | Web, PWA, iOS, Android, Telegram Mini App and Bot; common backend/account/wallet/library | AC-910: Two supported clients see same authorized balance/assets; unavailable feature explained | 63,81,123 |
+| FR-511 | ADR-028 | MCP First | External MCP priority; internal API retained; public API/SDK not priority | AC-911: Allowed client sees only scoped tools/assets; revoked grant or cap blocks external action | 88,93 |
+| FR-512 | ADR-029 | Universal Admin Platform | Central product, templates, gateway, finance, content, integrations, regional safety and ops admin | AC-912: Authorized config change audited, unauthorized denied; historical quotes/versions unchanged | 116 |
+| FR-513 | ADR-030 | Universal Credit Economy | Free start, subscription, buy credits without subscription, topup, dynamic quotes, unified wallet | AC-913: Eligible topup without subscription; same wallet; duplicate request no extra debit, failed job released, ad funds separate | 24,111,114 |
+| FR-514 | ADR-031 | Adaptive Global Trust & Safety | Consent, moderation, privacy, identity, regional policies, finance/agent control, review/appeal | AC-914: Unconsented/withdrawn face or voice denied; unsafe result blocked; dispute review, scoped data | 78,93,94,109 |
+| FR-515 | ADR-001 refinement; 1.md §§1,4–7,10–12; product.md v2.0 §§1–4; founder manifesto | One Photo. One Ad. One Link. | Complete goods/services flow, sales-oriented mission, independent direct tools | AC-915: verified offer, authorized creative/ad budget, CTA yields order/booking, verified events visible; direct tool alternative works | 3,9,10,43,44,54,119,120 |
+
+## F.3 Canonical tool catalog (78 tools, 8 categories)
+
+Exact founder-approved names/categories. IDs, module allocation and TC checks are proposed documentation mappings, not deployed endpoints or full tool specs. All applicable generation tools inherit One-Click, template compatibility, necessary inputs, quote, permissions/safety, job status, review and asset reuse. Management/read/edit tools do not require generation when inappropriate. Additional catalog-only capabilities require release allocation; all existing FR and modules retained.
+
+| ID | Category | Approved tool | Proposed module mapping | Proposed acceptance focus |
+| --- | --- | --- | --- | --- |
+| TOOL-001 | AI Photography | Product Photography | MOD-001 | TC-001: product identity |
+| TOOL-002 | AI Photography | Lifestyle Photography | MOD-001 | TC-002: realistic context and scale |
+| TOOL-003 | AI Photography | Fashion Photography | MOD-001 | TC-003: garment cut/print |
+| TOOL-004 | AI Photography | Food Photography | MOD-001 | TC-004: real portion/ingredients |
+| TOOL-005 | AI Photography | Jewelry Photography | MOD-001 | TC-005: stones and engraving |
+| TOOL-006 | AI Photography | Beauty Photography | MOD-001 | TC-006: shade/packaging |
+| TOOL-007 | AI Photography | AI Photoshoot | MOD-001, MOD-005 | TC-007: consistent authorized subject |
+| TOOL-008 | AI Photography | Product-in-Hand | MOD-001, MOD-004 | TC-008: realistic interaction |
+| TOOL-009 | AI Photography | Virtual Try-On | MOD-001, MOD-002 | TC-009: authorized subject, no fit guarantee |
+| TOOL-010 | AI Photography | Advertising Banner | MOD-001, MOD-006 | TC-010: verified offer and CTA |
+| TOOL-011 | AI Image Editing | Background Removal | MOD-002 | TC-011: isolate subject |
+| TOOL-012 | AI Image Editing | Background Replacement | MOD-002 | TC-012: preserve subject |
+| TOOL-013 | AI Image Editing | Object Removal | MOD-002 | TC-013: remove selected object, preserve source |
+| TOOL-014 | AI Image Editing | Object Replacement | MOD-002 | TC-014: preserve protected areas |
+| TOOL-015 | AI Image Editing | Generative Fill | MOD-002 | TC-015: fill selected region |
+| TOOL-016 | AI Image Editing | Image Upscaler | MOD-002 | TC-016: compatible enhanced rendition |
+| TOOL-017 | AI Image Editing | Image Restoration | MOD-002 | TC-017: new restored version |
+| TOOL-018 | AI Image Editing | Image Relighting | MOD-002 | TC-018: identity retained |
+| TOOL-019 | AI Image Editing | Image Reframing | MOD-002 | TC-019: important label visible |
+| TOOL-020 | AI Image Editing | Style Transfer | MOD-002 | TC-020: rights and identity |
+| TOOL-021 | AI Image Editing | Copy Pose | MOD-002, MOD-005 | TC-021: authorized pose and subject |
+| TOOL-022 | AI Image Editing | Image to Image | MOD-002 | TC-022: compatible source variant |
+| TOOL-023 | AI Video Studio | Text to Video | MOD-003 | TC-023: text yields compatible clip |
+| TOOL-024 | AI Video Studio | Image to Video | MOD-003 | TC-024: start-frame continuity |
+| TOOL-025 | AI Video Studio | Product to Video | MOD-003, MOD-004 | TC-025: preserve SKU |
+| TOOL-026 | AI Video Studio | Video to Video | MOD-003 | TC-026: new rendition |
+| TOOL-027 | AI Video Studio | Motion Control | MOD-003 | TC-027: compatible motion reference |
+| TOOL-028 | AI Video Studio | Product Showcase | MOD-003, MOD-004 | TC-028: truthful demonstration |
+| TOOL-029 | AI Video Studio | Cinematic Commercial | MOD-003, MOD-004, MOD-010 | TC-029: continuity and CTA |
+| TOOL-030 | AI Video Studio | Video Extension | MOD-003 | TC-030: boundary continuity |
+| TOOL-031 | AI Video Studio | Video Upscaler | MOD-003 | TC-031: compatible enhanced clip |
+| TOOL-032 | AI Video Studio | Video Reframing | MOD-003 | TC-032: important subject visible |
+| TOOL-033 | AI UGC & Characters | AI Character Generator | MOD-005 | TC-033: reusable consistent character |
+| TOOL-034 | AI UGC & Characters | Character Library | MOD-005 | TC-034: licensed character reference |
+| TOOL-035 | AI UGC & Characters | Photo to Avatar | MOD-005 | TC-035: authorized photo |
+| TOOL-036 | AI UGC & Characters | Digital Twin | MOD-005 | TC-036: verified consent/revocation |
+| TOOL-037 | AI UGC & Characters | Talking Head | MOD-004, MOD-007 | TC-037: speech and lip sync |
+| TOOL-038 | AI UGC & Characters | UGC Video Generator | MOD-004, MOD-010 | TC-038: personalized offer, truthful claims |
+| TOOL-039 | AI UGC & Characters | AI Brand Ambassador | MOD-005, MOD-008 | TC-039: consistent reusable presenter |
+| TOOL-040 | AI UGC & Characters | Multi-Character Scenes | MOD-004, MOD-005 | TC-040: distinct identities |
+| TOOL-041 | AI UGC & Characters | AI Reaction Videos | MOD-004, MOD-003 | TC-041: no fake testimonials |
+| TOOL-042 | AI UGC & Characters | Character Storytelling | MOD-004, MOD-005, MOD-006 | TC-042: series continuity |
+| TOOL-043 | AI UGC & Characters | Virtual Influencer | MOD-005, MOD-004 | TC-043: synthetic disclosure |
+| TOOL-044 | AI Voice & Audio | Text to Speech | MOD-007 | TC-044: supported voice/pronunciation |
+| TOOL-045 | AI Voice & Audio | Voice Cloning | MOD-007 | TC-045: consent/revocation |
+| TOOL-046 | AI Voice & Audio | Voice Library | MOD-007 | TC-046: licensed voice and locale |
+| TOOL-047 | AI Voice & Audio | Lip Sync | MOD-007, MOD-003 | TC-047: audio alignment |
+| TOOL-048 | AI Voice & Audio | AI Dubbing | MOD-007 | TC-048: meaning preserved |
+| TOOL-049 | AI Voice & Audio | Audio Enhancement | MOD-007 | TC-049: speech preserved |
+| TOOL-050 | AI Voice & Audio | Speech to Text | MOD-007, MOD-006 | TC-050: correctable transcript |
+| TOOL-051 | AI Voice & Audio | AI Sound Effects | MOD-007 | TC-051: compatible format and rights |
+| TOOL-052 | AI Writing & Storytelling | Content Ideas | MOD-006, MOD-013 | TC-052: relevant ideas |
+| TOOL-053 | AI Writing & Storytelling | Script Generator | MOD-006 | TC-053: verified script facts |
+| TOOL-054 | AI Writing & Storytelling | Storyboard Generator | MOD-006, MOD-003 | TC-054: ordered shots/timing |
+| TOOL-055 | AI Writing & Storytelling | Advertising Copy | MOD-006 | TC-055: truthful copy/CTA |
+| TOOL-056 | AI Writing & Storytelling | Social Media Captions | MOD-006, MOD-011 | TC-056: channel constraints |
+| TOOL-057 | AI Writing & Storytelling | Hook Generator | MOD-006 | TC-057: no false claim |
+| TOOL-058 | AI Writing & Storytelling | Product Description | MOD-006, MOD-015 | TC-058: verified properties |
+| TOOL-059 | AI Writing & Storytelling | Content Localization | MOD-006, MOD-011 | TC-059: meaning/UZ QA |
+| TOOL-060 | AI Writing & Storytelling | AI Prompt Builder | MOD-006, MOD-013 | TC-060: no policy or secret override |
+| TOOL-061 | AI Marketing | Brand Kit Generator | MOD-008 | TC-061: editable optional brand |
+| TOOL-062 | AI Marketing | Content Strategy | MOD-013, MOD-011 | TC-062: goal and assumptions |
+| TOOL-063 | AI Marketing | Content Calendar | MOD-011 | TC-063: timezone and draft status |
+| TOOL-064 | AI Marketing | Campaign Builder | MOD-013, MOD-014 | TC-064: draft, no unapproved spend |
+| TOOL-065 | AI Marketing | Creative A/B Testing | MOD-014, MOD-016 | TC-065: comparable goals, no causal overclaim |
+| TOOL-066 | AI Marketing | Social Publishing | MOD-012 | TC-066: permission and per-channel status |
+| TOOL-067 | AI Marketing | AI Ads Manager | MOD-014 | TC-067: authorized linked offer/budget |
+| TOOL-068 | AI Marketing | AI Creative Agent | MOD-013 | TC-068: scoped suggested actions |
+| TOOL-069 | AI Marketing | Content Analytics | MOD-016 | TC-069: verified events, unknown not zero |
+| TOOL-070 | AI Commerce | Smart Product Import | MOD-015 | TC-070: verified draft, no invented data |
+| TOOL-071 | AI Commerce | AI Product Editor | MOD-015 | TC-071: approved version/price |
+| TOOL-072 | AI Commerce | AI Landing Page Builder | MOD-015 | TC-072: mobile offer and CTA link |
+| TOOL-073 | AI Commerce | Business Storefront | MOD-015 | TC-073: approved listings, no required company |
+| TOOL-074 | AI Commerce | Smart Checkout | MOD-015 | TC-074: valid order and separate payment |
+| TOOL-075 | AI Commerce | Order Management | MOD-015 | TC-075: verified status |
+| TOOL-076 | AI Commerce | Lead Management | MOD-015 | TC-076: deduplicated lead |
+| TOOL-077 | AI Commerce | Service Booking | MOD-015 | TC-077: available slot/no overbooking |
+| TOOL-078 | AI Commerce | Sales Analytics | MOD-016, MOD-015 | TC-078: verified orders/spend, attribution bounds |
+
+Counts: AI Photography 10; AI Image Editing 12; AI Video Studio 10; AI UGC & Characters 11; AI Voice & Audio 8; AI Writing & Storytelling 9; AI Marketing 9; AI Commerce 9 = 78. No claim all are live or separate applications.
+
+## F.4 End-to-end and negative acceptance
+
+| ID | Trace | Given | When | Then |
+| --- | --- | --- | --- | --- |
+| AC-916 | FR-515, FR-301–318 | Product photo, verified price and stock | Generate template UGC, approve offer/link/ad, buyer CTA | One order for correct offer; paid only after verified matching payment event; source if available |
+| AC-917 | FR-515, FR-318 | Service description, availability, no photo | Generate UGC, promote, buyer selects slot | Booking/lead visible in owner space; no SKU; conflicting reservation blocked |
+| AC-918 | FR-304–306, FR-515 | No native checkout capability | Buyer presses CTA | Mobile TEZSOT offer/checkout opens; no false native claim |
+| AC-919 | FR-310–315 | Ad permission or budget missing/revoked | Launch/optimize | Blocked; no external spend; recheck at dispatch |
+| AC-920 | FR-307–308,318 | Duplicate callback or simultaneous booking | Retry or concurrent events | One business effect, no false paid or double booking; unknown reconciled |
+| AC-921 | FR-314,316,317 | Multiple creatives share offer; partial data | Open report | Ad/CTA/lead/order/booking/verified paid distinct, missing unknown, no invented ROAS |
+| AC-922 | FR-504,505,515 | Valid standalone photo/template, no commerce context | Generate photo | No forced catalog, brand, ad or project; save/export |
+| AC-923 | FR-506,513,514 | Outage; fallback violates quote, locale or consent | Attempt fallback | Stop or requote/authorize; no hidden debit or policy bypass |
+| AC-924 | FR-507,508,511 | MCP client grant revoked | Read/reuse/publish personal asset | Denied without leakage/spend; owner access retained |
+| AC-925 | FR-515, PRD-403 | Marketing demo shows future integrations or fictional results | Review before publication | Clearly mark demo; remove fake orders/testimonials, guarantee and partnership claims |
+
+G-01/G-04/G-06 acceptance must include goods and services full journeys; generation-only tests cannot pass commercial MVP. If required integration unavailable, mark blocked and escalate; no silent scope reduction. Tests not executed.
+
+## F.5 Supersession and conflicts
+
+| Previous interpretation | Current decision | Preserved boundary |
+| --- | --- | --- |
+| Content-first; commerce auxiliary | ADR-001 refined: AI Commerce Platform | Content & UGC functional core; complete commerce loop central, direct tools independent |
+| Sequential setup required | Tool First | Only necessary inputs and authorization |
+| Advanced/manual generation defaults | ADR-021 | Editable inputs/results retained |
+| Mandatory per-stage production | ADR-022 templates | Internal storyboard/production/QC and final review |
+| Company/team/agency default | ADR-024 personal | FR-210 owner approves specific version; agents scoped; teams future candidate |
+| Smart library default | ADR-025 folders | Versions, sources and reuse |
+| Mock navigation | ADR-020 defer | Real UI audit prerequisite |
+| Apple Minimalism proposed | ADR-026 approved | Exact palette/tokens/Onest/motion TBD |
+| Apps only future candidates | ADR-027 six target surfaces | No invented launch timing |
+| Optional MCP/public API first | ADR-028 MCP First | Internal API retained; no public SDK commitment |
+| Manual/single provider | ADR-023 Gateway | Compatibility, cost, rights; providers TBD |
+| Basic admin | ADR-029 universal | RBAC and exact screens TBD |
+| Subscription-only or benchmark rates | ADR-030 | Commission/enterprise preserved; separate ad spend |
+| Provider-only moderation | ADR-031 | Own consent, regional policy, privacy and appeal |
+| Content activation primary KPI | Sales-oriented | Exact commercial event definition TBD; content proxies retained |
+| Literally one photo/ad/link | Simplicity metaphor | Description-only service, variants/channels supported |
+| Native checkout all platforms | Capability-dependent | Universal CTA → TEZSOT offer page; native only verified |
+| Personal Workspace removes review | Not allowed | FR-210 preserved via owner review |
+| Tool catalog replaces FRs | Not allowed | 16 modules + 48 FR unchanged |
+
+## F.6 Consolidation verification scope and gates
+
+24 approved decisions (10 original + 14 additional); 7 proposed ADRs unchanged in status. 16 module cards, 48 approved subfunctions and old acceptance/traceability retained. 15 consolidated FR groups, 25 decision/flagship AC checks, 78 proposed TC checks. Source evidence A retained verbatim; previous version and historic E accessible; audit counts from v1.1 not v2.0. No product implementation, integration readiness, legal compliance, price or release date certified. No code/schema/deployment changes. Remaining: actual UI upload/audit; tool functional specs/release assignment; navigation/design tokens; providers and language QA; ads/payment permission/contracts; legal/residency; credit terms; KPI events; surface/MCP sequencing and engineering blueprint. No unapproved decisions on these items.
