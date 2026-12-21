@@ -1332,6 +1332,9 @@ Provider API and costs change; approvals/permissions and payment agreements not 
 | TBD-013 | Autopilot authorization policies and approval/revocation UI |
 | TBD-014 | UGC Kit/community availability, moderation and access licensing |
 | TBD-015 | Six surfaces and MCP release timing, cross-domain auth; public API future candidate |
+| TBD-016 | Actual UI upload/reference audit, final IA, screens, tokens and motion |
+| TBD-017 | Additional catalog-only tools release allocation and detailed functional specs |
+| TBD-018 | Channel CTA/native checkout availability, offer link policy, booking/fulfillment terms |
 
 | ID | Source conflict / distinction | Disposition |
 | --- | --- | --- |
@@ -1373,7 +1376,6 @@ F.5 supersession matrix governs conflicts. Navigation and token details pending 
 | ADR-008 | CONFIRMED | Hybrid Monetization | Freemium, подписки, кредиты, пакеты, комиссии, корпоративные тарифы. |
 | ADR-009 | CONFIRMED | Hybrid Architecture | Laravel + PostgreSQL modular monolith и микросервисы; конкретные границы PROPOSED. |
 | ADR-010 | CONFIRMED | Single Global Platform | Единые аккаунты, база и инфраструктура; два домена с региональными настройками. Не региональные независимые инстансы. |
-
 | ADR-018 | CONFIRMED | Hybrid Creative Experience | Independent tools, studio, optional projects, personal space; §25,54,60 |
 | ADR-019 | CONFIRMED | 78-tool catalog | 78 named tools, 8 categories; no implicit MVP reduction or automatic launch quota; §27,120,F.3 |
 | ADR-020 | CONFIRMED | Navigation by UI references | Defer final navigation/IA until uploaded UI audited; §58,62 |
@@ -3440,6 +3442,8 @@ UGC: стилистика пользовательского контента; S
 
 ## B.1 Canonical requirement index
 
+Baseline IDs retained. For decision-derived FR-501–515 and TOOL-001–078 mappings and acceptance, see current F.2–F.4; newer decisions take precedence.
+
 | Requirement ID | Source | Source section / decision | Section about.md | Status |
 | --- | --- | --- | --- | --- |
 | FR-001 | 1 §7; 3 §§2–6; 4,6; ADR-004 | см. source block matrix | 39,43 | Preserved / CONFIRMED |
@@ -3619,7 +3623,7 @@ UGC: стилистика пользовательского контента; S
 | [SRC-7-010](#src-7-010) | 7.md | 155–166 · 9. Дополнительная информация о компании | 03–24 | Preserved as evidence; normalized in canonical sections |
 | [SRC-7-011](#src-7-011) | 7.md | 167–180 · 10. Ключевые преимущества (Value Proposition) | 77,119,128–132 | Preserved as evidence; normalized in canonical sections |
 
-## B.3 Revision manifest and coverage
+## B.3 Revision manifest and coverage (historical baseline v1.0/v1.1; see F.6 for v2.0)
 
 | Source | Blob SHA | Lines (including terminal empty line) | Blocks |
 | --- | --- | --- | --- |
@@ -3638,7 +3642,7 @@ Verification method: all 7 source contents fetched, pinned blob SHA checked, ori
 
 # Appendix C — Atomic semantic requirement registry (audit v1.0)
 
-Нормативные уточнения к PART I–X. Старые ID сохраняются. Новые ID не меняют ADR-001–010, не расширяют утверждённый scope без статуса PROPOSED. CONFIRMED — требования, вытекающие из task.md и явно согласованного scope; конкретные реализации и параметры, не утверждённые основателем, PROPOSED/TBD. REFERENCE — не обязательство TEZSOT, DEPRECATED — заменённый контекст, не удаляемый из evidence. Каждая строка — выделенная смысловая группа (не утверждение, что в ней ровно одно логически неделимое требование). Никакие внешние benchmarks не становятся тарифами, SLA или реализованными интеграциями.
+Нормативные уточнения к PART I–X. Старые ID сохраняются. Поздние явные решения ADR-018–031 и уточнение ADR-001 имеют приоритет над прежней интерпретацией; F дополняет матрицу. Не расширять утверждённый scope без согласования. CONFIRMED — требования, вытекающие из task.md и явно согласованного scope; конкретные реализации и параметры, не утверждённые основателем, PROPOSED/TBD. REFERENCE — не обязательство TEZSOT, DEPRECATED — заменённый контекст, не удаляемый из evidence. Каждая строка — выделенная смысловая группа (не утверждение, что в ней ровно одно логически неделимое требование). Никакие внешние benchmarks не становятся тарифами, SLA или реализованными интеграциями.
 
 | ID | Status | Canonical § | Source exact range | Behavior / disposition | Acceptance or verification |
 | --- | --- | --- | --- | --- | --- |
@@ -3685,7 +3689,7 @@ Verification method: all 7 source contents fetched, pinned blob SHA checked, ori
 | BR-441 | PROPOSED / SHOULD | 76,114 | [2.md L276–284](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L276-L284); [3.md L172–179](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L172-L179); [5.md L95–101](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/5.md#L95-L101); [7.md L97–113](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/7.md#L97-L113) | Резерв и списание идемпотентны; технический отказ/cancel в очереди освобождает резерв или компенсирует списание; blocked before start не оплачивается; неудовлетворённость результатом не равна technical failure; политика денег отдельно. | Сетевой повтор, отмена и ошибка не создают двойного debit; partial delivery компенсируется только по неудачным направлениям согласно утверждённой политике. |
 | BR-442 | TBD / gate | 114,115 | [2.md L235–259](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L235-L259); [7.md L97–113](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/7.md#L97-L113) | Раздельные buckets подписочных/купленных кредитов, срок и порядок потребления, free web vs mobile, API costs, recurring social account fee и insufficient-balance behavior — TBD; референсный порядок subscription first сохранён. | Проверить rollover и expiry по утверждённым условиям, а не по чужому плану. |
 | INT-443 | PROPOSED / SHOULD | 88 | [2.md L285–326](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L285-L326); [5.md L63–80](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/5.md#L63-L80); [7.md L136–154](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/7.md#L136-L154) | Public REST/MCP: чтение account/models/quote, refs, создание jobs, status, signed callbacks, publishing, scoped access. 202 job ID, Idempotency-Key, rate limit. OAuth и ключи возможны; API endpoints Orior — не контракт TEZSOT. | Read-only агент получает quote, но не генерирует и не публикует; revoked grant сразу блокирует действие. |
-| SEC-444 | PROPOSED / SHOULD | 30,88,93 | [2.md L294–326](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L294-L326); [5.md L72–80](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/5.md#L72-L80) | Раздельные read/generate/social permissions, per-key/per-connection месячный budget, dashboard и отзыв, audit; team shared balance не означает одинаковые полномочия всех пользователей. | При достижении лимита действие отклонено; read запросы остаются допустимыми при read grant. |
+| SEC-444 | PROPOSED / SHOULD | 30,88,93 | [2.md L294–326](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L294-L326); [5.md L72–80](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/5.md#L72-L80) | Раздельные read/generate/social permissions, per-key/per-connection месячный budget, dashboard и отзыв, audit; единый личный баланс не означает одинаковые полномочия всех подключённых клиентов; team shared balance — только исторический/future candidate. | При достижении лимита действие отклонено; read запросы остаются допустимыми при read grant. |
 | AI-445 | PROPOSED / SHOULD | 70,75,76 | [2.md L310–326](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L310-L326); [3.md L172–179](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L172-L179) | Job lifecycle с provider attempts, polling/webhook, bounded retry/fallback, correlation и reconciliation. Не считать HTTP 202 готовым результатом, не делать новый billable job при сетевой неопределённости. | Timeout после принятия запроса восстанавливается по operation ID; отсутствует повторное списание. |
 | SEC-446 | CONFIRMED / MUST | 78,94 | [2.md L329–342](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L329-L342); [3.md L180–190](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L180-L190); [4.md L76–81](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/4.md#L76-L81); [5.md L102–109](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/5.md#L102-L109) | Проверяемые права на фото, логотипы, музыку, видео, голос и идентичность. Согласие для аватаров/двойников/клонирования; запрет выдавать синтетический отзыв за реальный, соблюдать требования маркировки и рекламы. | Без согласия портрет/voice clone не запускается; синтетический отзыв нельзя маркировать как проверенный клиентский. |
 | SEC-447 | TBD / gate | 78,94,109 | [2.md L335–359](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/2.md#L335-L359); [3.md L180–190](https://github.com/bozorkom21/tezsot/blob/ddfcf30ae8e8a966f6f4cc5196a8df3cef8cb4eb/docs/unsort/3.md#L180-L190) | Политики minors, age gate, moderation, лицензионные исключения, обработка биометрии, сроки удаления и subprocessors утверждаются до запуска; Flexible mode и правовые обещания конкурентов не наследуются. | Перед live launch оформлены policy/consent/retention; запрос удаления проверяется по категориям данных. |
@@ -3784,7 +3788,7 @@ Read with ADR-024 personal owner, ADR-023 gateway and ADR-028 MCP First. Prior c
 
 | Domain owner | Owns | Command / result boundary | Critical invariant |
 | --- | --- | --- | --- |
-| Identity / Workspace | User, Personal Workspace, Grant, Consent (Membership only future candidate) | authorize / revoke / policy snapshot | Every command verifies tenant and scope; consent separate from membership. |
+| Identity / Workspace | User, Personal Workspace, Grant, Consent (Membership only future candidate) | authorize / revoke / policy snapshot | Every command verifies tenant and scope; consent separate from account ownership and grants; membership only future candidate. |
 | Catalog / Brand | Product, SKU, Service, Brand | import draft / verify / publish version | Source provenance; price/stock never invented. |
 | Creative Core | Project, Board, Generation intent, Asset version | quote / request generation / approve version | Approved version immutable; source refs versioned. |
 | AI Gateway / Workers | ProviderAttempt, job execution metadata | execute job / report success or failure | No wallet mutations; provider external ID and retries reconciled. |
@@ -3849,7 +3853,7 @@ Event envelope candidate: event_id, event_type, schema_version, occurred_at UTC,
 
 <a id="appendix-e"></a>
 
-# Appendix E — TEZSOT Master Documentation Audit v1.0
+# Appendix E — TEZSOT Master Documentation Audit v1.0 (historical v1.1 report; current interpretation in F)
 
 ## E.1 Source disposition by exact non-overlapping ranges
 
